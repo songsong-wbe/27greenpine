@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>27기(87년생) 2027년 1차(2월) 모임 수요 조사 · 실시간 투표</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="87년생 27기 모임(11명) 2027년 1차(2월) 독채 펜션 수요 조사, 숙소·교통·예산·추억 이벤트 링크 모음, Google Sheets 실시간 연동 및 CSV 다운로드" />
+  <meta property="og:title" content="27기(87년생) 1차(2월) 모임 수요 조사 투표" />
+  <meta property="og:description" content="2월 토·일 일정, 참석 여부, 천안/공주/기타 선택! 지역을 누르면 숙소·교통·예산·추억 이벤트 링크가 한눈에 열립니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #fffdf9;
+      --surface-alt: #efeae0;
+      --ink: #1e2d2f;
+      --ink-sub: #536466;
+      --ink-muted: #7b8889;
+      --primary: #1f4548;
+      --primary-hover: #163336;
+      --primary-soft: #e6efef;
+      --accent: #c8643c;
+      --accent-soft: #fbeee7;
+      --sage: #3d7564;
+      --sage-soft: #e8f3ef;
+      --amber: #b87a1c;
+      --amber-soft: #fdf4e3;
+      --danger: #b53d3d;
+      --danger-soft: #fceaea;
+      --border: #dfd8ca;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(30, 45, 47, 0.06);
+      --shadow-sm: 0 2px 8px rgba(30, 45, 47, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .app { max-width: 700px; margin: 0 auto; padding: 0 0 68px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1a3a3d 0%, #265054 62%, #2f5e5a 100%);
+      color: #fbf8f1;
+      padding: 25px 20px 22px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "87";
+      position: absolute;
+      right: -8px;
+      bottom: -24px;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.055);
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -4px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 22.5px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 13.3px; color: rgba(251, 248, 241, 0.88); }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+    .hero-chip {
+      background: rgba(251, 248, 241, 0.12);
+      border: 1px solid rgba(251, 248, 241, 0.22);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* KakaoTalk Banner */
+    .kakao-banner {
+      display: none;
+      margin: 12px 14px 0;
+      padding: 10px 13px;
+      background: #fff6cf;
+      border: 1px solid #ebd77e;
+      color: #4f4200;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .kakao-banner.show { display: block; }
+
+    /* Sync Bar */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 14px 0;
+      padding: 8px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12.2px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sync-left { display: flex; align-items: center; color: var(--ink-sub); font-weight: 600; min-width: 0; }
+    .sync-left span.text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sync-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      margin-right: 6px; background: var(--amber); flex-shrink: 0;
+    }
+    .sync-dot.online { background: #1e9e68; box-shadow: 0 0 0 3px rgba(30, 158, 104, 0.18); }
+    .sync-dot.error { background: var(--danger); }
+    .sync-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .sync-btn {
+      border: none; background: var(--primary-soft); color: var(--primary);
+      font-weight: 700; font-size: 11.5px; padding: 5px 9px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; text-decoration: none;
+    }
+    .sync-btn.sheet { background: #e6f4ea; color: #1a6d38; }
+
+    /* Tabs */
+    .tabs {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 242, 235, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px 8px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.95fr 0.9fr;
+      gap: 5px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-sub);
+      border-radius: 11px;
+      padding: 9px 4px;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(31, 69, 72, 0.22);
+    }
+    .tab-badge {
+      background: var(--accent); color: #fff; font-size: 10.5px;
+      padding: 1px 5px; border-radius: 999px; font-weight: 700;
+    }
+
+    .panel { display: none; padding: 6px 14px 16px; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 17px 15px;
+      margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .card-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 0 0 4px; font-size: 15.8px; font-weight: 800; color: var(--ink);
+    }
+    .card-title-left { display: flex; align-items: center; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 7px;
+      background: var(--primary); color: #fff; font-size: 12px; font-weight: 800;
+      margin-right: 7px; flex-shrink: 0;
+    }
+    .req { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .opt { font-size: 11px; font-weight: 600; color: var(--ink-muted); background: var(--surface-alt); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .card-sub { margin: 2px 0 12px; font-size: 12.7px; color: var(--ink-sub); }
+
+    /* Inputs */
+    label.field-label { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%; padding: 10.5px 12px; border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); background: #fff; color: var(--ink);
+      font-size: 14.5px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 69, 72, 0.1);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+
+    /* Quick Member Picker */
+    .member-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .member-chip {
+      border: 1px solid var(--border); background: #faf8f3; color: var(--ink-sub);
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .member-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .member-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .member-chip.fem.active { background: var(--accent); border-color: var(--accent); }
+
+    /* Choice Cards */
+    .choice-card {
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      gap: 3px; padding: 11px 7px; border: 1.5px solid var(--border);
+      border-radius: 12px; background: #fff; cursor: pointer; user-select: none; min-height: 54px;
+      transition: all 0.15s ease;
+    }
+    .choice-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice-card .c-main { font-size: 14.3px; font-weight: 800; color: var(--ink); }
+    .choice-card .c-sub { font-size: 11.2px; color: var(--ink-muted); font-weight: 500; }
+    .choice-card.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
+    .choice-card.selected .c-main { color: var(--primary); }
+    .choice-card.accent.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .choice-card.accent.selected .c-main { color: var(--accent); }
+    .choice-card.danger.selected { border-color: var(--danger); background: var(--danger-soft); box-shadow: inset 0 0 0 1px var(--danger); }
+    .choice-card.danger.selected .c-main { color: var(--danger); }
+
+    /* Weekend Rows */
+    .weekend-row { border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-bottom: 8px; background: #fcfaf6; }
+    .weekend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-sub); }
+    .weekend-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--amber-soft); color: var(--amber); }
+    .weekend-tag.best { background: var(--sage-soft); color: var(--sage); }
+    .pair-btn { border: 1px solid var(--border); background: #fff; color: var(--primary); font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; cursor: pointer; }
+    .pair-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .day-toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .day-chip {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+      background: #fff; cursor: pointer; user-select: none; transition: all 0.14s ease;
+    }
+    .day-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .day-chip .d-left { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14px; }
+    .d-dow { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+    .d-dow.sat { background: #e8f0fa; color: #2457a7; }
+    .d-dow.sun { background: #fbeaea; color: #b53d3d; }
+    .day-chip .d-check {
+      width: 19px; height: 19px; border-radius: 6px; border: 1.5px solid #c5bdb0;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; font-weight: 900;
+    }
+    .day-chip.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .day-chip.selected .d-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Pills */
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-chip {
+      position: relative; display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border: 1.5px solid var(--border); border-radius: 999px;
+      background: #fff; font-size: 12.8px; font-weight: 600; color: var(--ink-sub); cursor: pointer; user-select: none;
+    }
+    .pill-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .pill-chip.selected { border-color: var(--sage); background: var(--sage-soft); color: var(--sage); font-weight: 700; }
+
+    /* Dynamic Region Drawer */
+    .region-detail {
+      display: none; margin-top: 14px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid var(--primary); background: #fff;
+    }
+    .region-detail.show { display: block; animation: fadeIn 0.22s ease; }
+    .region-detail.gongju { border-color: var(--accent); }
+    .region-detail.etc { border-color: var(--border); }
+    .rd-header { padding: 12px 14px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .region-detail.gongju .rd-header { background: var(--accent); }
+    .region-detail.etc .rd-header { background: var(--surface-alt); color: var(--ink); }
+    .rd-header h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .rd-header span { font-size: 11.2px; opacity: 0.92; font-weight: 600; white-space: nowrap; }
+    .rd-body { padding: 14px; }
+    .rd-section-title {
+      font-size: 13.3px; font-weight: 800; color: var(--primary);
+      margin: 14px 0 8px; padding-bottom: 5px; border-bottom: 1.5px solid var(--surface-alt);
+    }
+    .rd-section-title:first-child { margin-top: 0; }
+    .region-detail.gongju .rd-section-title { color: #9c4420; }
+
+    .stay-box { background: #faf8f3; border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; margin-bottom: 8px; }
+    .stay-box.primary { border-left: 4px solid var(--primary); }
+    .region-detail.gongju .stay-box.primary { border-left-color: var(--accent); }
+    .stay-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .stay-name { font-size: 13.8px; font-weight: 800; color: var(--ink); }
+    .stay-badge { font-size: 10.8px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--primary-soft); color: var(--primary); }
+    .stay-badge.alt { background: var(--surface-alt); color: var(--ink-sub); }
+    .stay-badge.warm { background: var(--accent-soft); color: var(--accent); }
+    .stay-desc { font-size: 12.5px; color: var(--ink-sub); margin: 0; line-height: 1.5; }
+    .link-btn-inline {
+      display: inline-flex; align-items: center; gap: 3px;
+      margin-top: 6px; margin-right: 8px;
+      font-size: 11.8px; font-weight: 700; color: var(--primary);
+      text-decoration: none; border-bottom: 1px dashed var(--primary);
+    }
+    .region-detail.gongju .link-btn-inline { color: #9c4420; border-bottom-color: #9c4420; }
+
+    /* Tables */
+    table.mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+    table.mini-table th, table.mini-table td { padding: 7px 6px; border-bottom: 1px solid var(--surface-alt); text-align: left; vertical-align: top; }
+    table.mini-table th { background: var(--surface-alt); font-weight: 700; font-size: 11.8px; }
+    table.mini-table td.num, table.mini-table th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+    table.mini-table tr.total-row td { background: var(--primary-soft); font-weight: 800; color: var(--primary); border-bottom: none; border-top: 1.5px solid var(--primary); }
+    .region-detail.gongju table.mini-table tr.total-row td { background: var(--accent-soft); color: #9c4420; border-top-color: var(--accent); }
+
+    .sim-box {
+      background: var(--surface-alt); border-radius: 10px; padding: 9px 11px; margin-top: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px;
+    }
+    .sim-controls { display: flex; align-items: center; gap: 7px; }
+    .sim-controls input[type="range"] { width: 100px; accent-color: var(--primary); }
+    .sim-result { font-weight: 800; color: var(--primary); font-size: 13px; }
+
+    .route-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .route-item { background: #faf8f3; border: 1px solid #ebe5d8; border-radius: 8px; padding: 8px 9px; font-size: 12px; }
+    .route-item b { color: var(--ink); display: block; margin-bottom: 2px; }
+    .route-item span { color: var(--ink-sub); display: block; }
+    .route-item a { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--primary); text-decoration: none; border-bottom: 1px dashed var(--primary); }
+
+    .event-list { margin: 0; padding: 0; list-style: none; }
+    .event-list li {
+      position: relative; padding: 7px 10px 7px 26px; background: #faf8f3;
+      border-radius: 9px; margin-bottom: 6px; font-size: 12.6px; border: 1px solid #ebe5d8;
+    }
+    .event-list li::before { content: attr(data-num); position: absolute; left: 8px; top: 7px; font-weight: 800; color: var(--accent); font-size: 12px; }
+
+    .compare-toggle {
+      margin-top: 10px; width: 100%; padding: 9px; border: 1px dashed var(--primary);
+      background: transparent; color: var(--primary); border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .compare-wrap { display: none; margin-top: 10px; overflow-x: auto; }
+    .compare-wrap.show { display: block; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 12px 16px;
+      font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+      text-decoration: none; transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(31, 69, 72, 0.24); }
+    .btn-sheet { background: #1a6d38; color: #fff; }
+    .btn-kakao { background: #fee500; color: #191919; }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--ink); }
+    .btn-danger-outline { background: #fff; border: 1.5px solid #e7baba; color: var(--danger); }
+    .btn-sm { padding: 8px 11px; font-size: 12.3px; border-radius: 9px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .btn-row > .btn { flex: 1 1 135px; }
+
+    /* Submit Result */
+    .result-box { display: none; background: var(--sage-soft); border: 1.5px solid var(--sage); border-radius: var(--radius); padding: 15px; margin-bottom: 14px; }
+    .result-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .result-box h3 { margin: 0 0 6px; font-size: 15.5px; color: #1e5242; }
+    .copy-pre {
+      background: #fff; border: 1px solid #c6ddd5; border-radius: 10px;
+      padding: 10px 11px; font-size: 12.2px; white-space: pre-wrap; word-break: break-all;
+      color: var(--ink); margin: 8px 0 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Dashboard */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 6px; text-align: center; box-shadow: var(--shadow-sm); }
+    .kpi .k-num { font-size: 20px; font-weight: 900; color: var(--primary); line-height: 1.15; }
+    .kpi .k-label { font-size: 11px; font-weight: 700; color: var(--ink-sub); margin-top: 2px; }
+    .kpi .k-sub { font-size: 10.3px; color: var(--ink-muted); margin-top: 2px; }
+    .kpi.amber .k-num { color: var(--amber); }
+    .kpi.danger .k-num { color: var(--danger); }
+
+    .bar-row { margin-bottom: 9px; }
+    .bar-label { display: flex; justify-content: space-between; align-items: center; font-size: 12.6px; font-weight: 700; margin-bottom: 4px; }
+    .bar-label .win { background: var(--accent); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 5px; margin-left: 5px; }
+    .bar-track { height: 13px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-fill { height: 100%; background: var(--primary); transition: width 0.35s ease; }
+    .bar-fill.maybe { background: #8bb0b3; }
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.sage { background: var(--sage); }
+    .bar-fill.muted { background: #a89f91; }
+    .legend { display: flex; gap: 12px; font-size: 11.4px; color: var(--ink-sub); margin-bottom: 9px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+    .callout { background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; margin-top: 10px; }
+    .callout.warn { background: var(--amber-soft); border-left-color: var(--amber); }
+    .callout.green { background: #e6f4ea; border-left-color: #1a6d38; }
+
+    /* Roster Status Grid */
+    .roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .roster-item {
+      border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px;
+      background: #faf8f3; font-size: 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .roster-item.done { background: var(--sage-soft); border-color: #9ecbb9; }
+    .roster-item .r-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+    .roster-item .r-sub { font-size: 10.8px; color: var(--ink-muted); }
+    .r-badge { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #e5dfd3; color: var(--ink-sub); font-weight: 700; }
+    .roster-item.done .r-badge { background: var(--sage); color: #fff; }
+
+    /* Link Directory Cards */
+    .link-group-title { font-size: 13.5px; font-weight: 800; color: var(--primary); margin: 14px 0 7px; padding-bottom: 4px; border-bottom: 1.5px solid var(--surface-alt); }
+    .link-group-title:first-of-type { margin-top: 4px; }
+    .link-card {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      background: #faf8f3; border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; margin-bottom: 7px; text-decoration: none; color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+    .link-card:hover { border-color: var(--primary); }
+    .link-card .lc-body { min-width: 0; }
+    .link-card .lc-title { font-size: 13.4px; font-weight: 800; color: var(--ink); }
+    .link-card .lc-desc { font-size: 12px; color: var(--ink-sub); margin-top: 2px; line-height: 1.45; }
+    .link-card .lc-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--primary-soft); color: var(--primary); margin-right: 5px; }
+    .link-card .lc-tag.warm { background: var(--accent-soft); color: var(--accent); }
+    .link-card .lc-tag.sage { background: var(--sage-soft); color: var(--sage); }
+    .link-card .lc-go { flex-shrink: 0; font-size: 12px; font-weight: 800; color: var(--primary); white-space: nowrap; align-self: center; }
+
+    /* Responses Table */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
+    table.resp-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 12px; }
+    table.resp-table th, table.resp-table td { padding: 8px 7px; border-bottom: 1px solid var(--surface-alt); text-align: left; vertical-align: top; }
+    table.resp-table th { background: var(--surface-alt); font-weight: 800; white-space: nowrap; }
+    .status-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .status-pill.yes { background: var(--sage-soft); color: var(--sage); }
+    .status-pill.maybe { background: var(--amber-soft); color: var(--amber); }
+    .status-pill.no { background: var(--danger-soft); color: var(--danger); }
+    .del-btn { border: none; background: var(--danger-soft); color: var(--danger); border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    pre.code-box {
+      background: #1d282a; color: #edf3f2; padding: 12px; border-radius: 11px;
+      font-size: 11.4px; line-height: 1.5; overflow-x: auto; max-height: 310px;
+      margin: 8px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    ol.steps { padding-left: 18px; margin: 8px 0; font-size: 13px; color: var(--ink-sub); }
+    ol.steps li { margin-bottom: 7px; }
+    ol.steps b { color: var(--ink); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+      background: #1e2d2f; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease;
+      z-index: 99; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--ink-muted); font-size: 13.3px; }
+    .footnote { font-size: 11.4px; color: var(--ink-muted); margin-top: 8px; line-height: 1.45; }
+
+    @media print {
+      body { background: #fff; }
+      .tabs, .sync-bar, .no-print, .kakao-banner, .toast { display: none !important; }
+      .panel { display: none !important; }
+      #tab-results { display: block !important; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .roster-grid { grid-template-columns: repeat(2, 1fr); }
+      .route-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 20px; }
+      .tab-btn { font-size: 11.4px; padding: 8px 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-eyebrow">27기 모임 · 1987 → 2027 추억 여행</div>
+      <h1>87년생 1차 모임 (2월) 수요 조사</h1>
+      <p>경로 A(구글 시트 실시간 연동) 적용 버전! 실명 대신 닉네임이나 익명 코드(남1~남8·여1~여3)로 체크하면 숙소·교통·예산·추억 이벤트 링크까지 한 번에 열립니다.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">총원 11명 (남8 · 여3)</span>
+        <span class="hero-chip">1박 2일 독채 펜션</span>
+        <span class="hero-chip">총 예산 150만 원 이내</span>
+        <span class="hero-chip">남·여 방 분리 &amp; 밤샘 자유</span>
+      </div>
+    </header>
+
+    <div id="kakaoBanner" class="kakao-banner">
+      <b>카카오톡 내장 브라우저 감지:</b> 투표 제출 및 문구 복사는 정상 작동합니다. <b>CSV 파일 다운로드</b>가 막힐 경우 우측 하단 <b>⋮ → 다른 브라우저로 열기</b>를 이용해 주세요.
+    </div>
+
+    <!-- Sync Bar with direct Google Sheet button -->
+    <div class="sync-bar no-print">
+      <div class="sync-left">
+        <span id="syncDot" class="sync-dot"></span>
+        <span id="syncText" class="text">구글 시트 연결 대기 (연동 설정 탭에서 URL 1회 입력)</span>
+      </div>
+      <div class="sync-actions">
+        <a class="sync-btn sheet" id="topSheetLink" href="https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">시트 열기</a>
+        <button type="button" class="sync-btn" id="btnRefresh">새로고침</button>
+      </div>
+    </div>
+
+    <!-- 4 Sticky Tabs -->
+    <nav class="tabs no-print" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="vote" role="tab">투표하기</button>
+      <button type="button" class="tab-btn" data-tab="results" role="tab">현황·다운 <span id="respBadge" class="tab-badge">0</span></button>
+      <button type="button" class="tab-btn" data-tab="links" role="tab">조사 링크</button>
+      <button type="button" class="tab-btn" data-tab="setup" role="tab">시트 연동</button>
+    </nav>
+
+    <!-- ==================== TAB 1: VOTE ==================== -->
+    <main id="tab-vote" class="panel active">
+      <div id="submitResult" class="result-box">
+        <h3 id="resultHeading">투표가 저장되었습니다!</h3>
+        <p id="resultSub" style="margin:0;font-size:12.8px;color:#2c594b;"></p>
+        <div id="kakaoCopyPreview" class="copy-pre"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-kakao btn-sm" id="btnCopyVoteText">카톡 제출 문구 복사</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnGoResults">현황·다운 보기</button>
+          <a class="btn btn-sheet btn-sm" href="https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">구글 시트 확인 ↗</a>
+        </div>
+      </div>
+
+      <form id="voteForm" novalidate>
+        <!-- Step 1: Member Info with 11-member quick chips -->
+        <section class="card">
+          <div class="card-title">
+            <div class="card-title-left"><span class="step-num">1</span>참여자 코드 또는 닉네임 (익명 보호)</div>
+            <span class="req">필수</span>
+          </div>
+          <p class="card-sub">익명 코드 버튼(<b>남1~남8 · 여1~여3</b>)을 누르면 성별이 자동 선택되며, 실명 대신 단톡방 닉네임·이니셜을 직접 입력해도 됩니다.</p>
+          <div id="memberChips" class="member-chips"></div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="inputName">닉네임 또는 익명 코드 (실명 입력 지양)</label>
+              <input type="text" id="inputName" list="memberDatalist" placeholder="예: 남1 또는 별명" maxlength="20" required />
+              <datalist id="memberDatalist"></datalist>
+            </div>
+            <div>
+              <label class="field-label">성별 (방 분리용)</label>
+              <div class="grid-2" style="gap:6px;">
+                <label class="choice-card" data-group="gender" style="min-height:44px;padding:8px;">
+                  <input type="radio" name="gender" value="남" required />
+                  <span class="c-main">남</span>
+                </label>
+                <label class="choice-card accent" data-group="gender" style="min-height:44px;padding:8px;">
+                  <input type="radio" name="gender" value="여" />
+                  <span class="c-main">여</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12">
+            <label class="field-label" for="inputOrigin">출발 지역</label>
+            <select id="inputOrigin">
+              <option value="">출발 지역을 선택하세요</option>
+              <option value="김포">김포</option>
+              <option value="용인">용인</option>
+              <option value="경기(기타)">경기(기타)</option>
+              <option value="서울">서울</option>
+              <option value="당진">당진</option>
+              <option value="천안">천안</option>
+              <option value="익산">익산</option>
+              <option value="전주">전주</option>
+              <option value="대구">대구</option>
+              <option value="기타">기타</option>
+            </select>
+            <div class="footnote">※ 개인정보 보호를 위해 출발 지역은 본인만 직접 선택하세요 (시·군 단위).</div>
+          </div>
+        </section>
+
+        <!-- Step 2: Attendance -->
+        <section class="card">
+          <div class="card-title">
+            <div class="card-title-left"><span class="step-num">2</span>2월 모임 참석 여부</div>
+            <span class="req">필수</span>
+          </div>
+          <p class="card-sub">보통 8~10명 참석을 기준으로 방 분리·장보기 예산을 잡습니다.</p>
+          <div class="grid-3">
+            <label class="choice-card" data-group="attendance">
+              <input type="radio" name="attendance" value="참석" required />
+              <span class="c-main">참석</span>
+              <span class="c-sub">무조건 간다</span>
+            </label>
+            <label class="choice-card accent" data-group="attendance">
+              <input type="radio" name="attendance" value="미정" />
+              <span class="c-main">미정</span>
+              <span class="c-sub">일정 조율 필요</span>
+            </label>
+            <label class="choice-card danger" data-group="attendance">
+              <input type="radio" name="attendance" value="불참" />
+              <span class="c-main">불참</span>
+              <span class="c-sub">이번엔 패스</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 3: February 2027 Sat/Sun -->
+        <section class="card" id="dateCard">
+          <div class="card-title">
+            <div class="card-title-left"><span class="step-num">3</span>2027년 2월 가능 일정 (토·일)</div>
+            <span class="req">복수 선택</span>
+          </div>
+          <p class="card-sub">가능한 <b>토요일·일요일을 모두 체크</b>해 주세요. (1박 2일은 <b>토→일 세트</b> 버튼 활용)</p>
+          <div id="weekendContainer"></div>
+          <div class="mt-8" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSelectAllDates">전체 가능</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearDates">일정 초기화</button>
+          </div>
+          <div class="footnote">※ 2027년 2월 실제 달력 기준 주말입니다. 1주차(2/6~7)·2주차(2/13~14)는 설 연휴·직후 가족 일정과 겹칠 수 있으니 확인 후 체크해 주세요.</div>
+        </section>
+
+        <!-- Step 4: Region + Dynamic Details with ALL Researched Links -->
+        <section class="card" id="regionCard">
+          <div class="card-title">
+            <div class="card-title-left"><span class="step-num">4</span>희망 지역 선택</div>
+            <span class="req">필수</span>
+          </div>
+          <p class="card-sub"><b>천안</b> 또는 <b>공주</b>를 누르면 숙소·교통 시간표 링크·예산(150만 원 내)·추억 이벤트가 한 번에 펼쳐집니다.</p>
+          <div class="grid-3">
+            <label class="choice-card" data-group="region">
+              <input type="radio" name="region" value="천안" required />
+              <span class="c-main">천안</span>
+              <span class="c-sub">방음·수도권 최단</span>
+            </label>
+            <label class="choice-card accent" data-group="region">
+              <input type="radio" name="region" value="공주" />
+              <span class="c-main">공주</span>
+              <span class="c-sub">다실 분리·계곡 마당</span>
+            </label>
+            <label class="choice-card" data-group="region">
+              <input type="radio" name="region" value="기타" />
+              <span class="c-main">기타</span>
+              <span class="c-sub">다른 지역 제안</span>
+            </label>
+          </div>
+          <div id="regionDetail" class="region-detail" aria-live="polite"></div>
+          <div id="etcRegionWrap" style="display:none;" class="mt-12">
+            <label class="field-label" for="inputEtcRegion">희망 지역 및 추천 이유</label>
+            <input type="text" id="inputEtcRegion" placeholder="예: 충북 영동(대구 거리 단축) / 예산 / 아산 등" maxlength="80" />
+          </div>
+        </section>
+
+        <!-- Step 5: Transport & Carpool -->
+        <section class="card">
+          <div class="card-title">
+            <div class="card-title-left"><span class="step-num">5</span>이동 수단 &amp; 카풀</div>
+            <span class="opt">선택</span>
+          </div>
+          <p class="card-sub">장거리 운전자는 예비비에서 주유·톨비 일부 보전을 검토합니다.</p>
+          <div class="grid-2">
+            <select id="inputTransport">
+              <option value="자차(카풀 가능)">자차 (카풀 가능)</option>
+              <option value="자차(단독)">자차 (단독 이동)</option>
+              <option value="KTX·기차">KTX·기차 (역 합류 희망)</option>
+              <option value="고속·시외버스">고속·시외버스</option>
+              <option value="카풀 탑승 희망">카풀 탑승 희망</option>
+            </select>
+            <select id="inputSeats" title="카풀 가능 좌석">
+              <option value="0">동승 가능: 해당 없음</option>
+              <option value="1">동승 가능: 1석</option>
+              <option value="2">동승 가능: 2석</option>
+              <option value="3">동승 가능: 3석</option>
+              <option value="4">동승 가능: 4석</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Step 6: Events & Memo -->
+        <section class="card">
+          <div class="card-title">
+            <div class="card-title-left"><span class="step-num">6</span>추억 이벤트 참여 &amp; 한마디</div>
+            <span class="opt">선택</span>
+          </div>
+          <p class="card-sub">기대되거나 참여 가능한 항목을 체크해 주세요.</p>
+          <div class="pill-wrap" id="eventPills">
+            <label class="pill-chip"><input type="checkbox" name="events" value="과거사진제출" /> 과거 사진 1장 제출</label>
+            <label class="pill-chip"><input type="checkbox" name="events" value="노래방배틀" /> 2000s 노래방 배틀</label>
+            <label class="pill-chip"><input type="checkbox" name="events" value="타임캡슐" /> 타임캡슐 편지 봉인</label>
+            <label class="pill-chip"><input type="checkbox" name="events" value="필름카메라" /> 일회용 필름카메라</label>
+            <label class="pill-chip"><input type="checkbox" name="events" value="드레스코드" /> 드레스코드 OK</label>
+          </div>
+          <div class="mt-12">
+            <label class="field-label" for="inputMemo">먹고 싶은 안주·주류 / 방 배정·기타 의견</label>
+            <textarea id="inputMemo" placeholder="예: 삼겹살+회 좋아요 / 조용한 방 희망 / 하이볼 준비 희망 등"></textarea>
+          </div>
+        </section>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btnSubmit">투표 제출 및 구글 시트 저장하기</button>
+        <p class="footnote" style="text-align:center;">동일한 닉네임·익명 코드로 다시 제출하면 기존 투표가 최신 내용으로 자동 수정됩니다.</p>
+      </form>
+    </main>
+
+    <!-- ==================== TAB 2: RESULTS ==================== -->
+    <main id="tab-results" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-num" id="kpiTotal">0</div><div class="k-label">총 응답</div><div class="k-sub">/ 11명 기준</div></div>
+        <div class="kpi"><div class="k-num" id="kpiYes" style="color:var(--sage);">0</div><div class="k-label">참석 확정</div><div class="k-sub" id="kpiYesGender">남 0 · 여 0</div></div>
+        <div class="kpi amber"><div class="k-num" id="kpiMaybe">0</div><div class="k-label">미정(조율)</div><div class="k-sub" id="kpiMaxAttend">최대 0명</div></div>
+        <div class="kpi danger"><div class="k-num" id="kpiNo">0</div><div class="k-label">불참</div><div class="k-sub" id="kpiCarpool">카풀 0석</div></div>
+      </div>
+
+      <section class="card no-print">
+        <div class="card-title">
+          <div class="card-title-left">최종 결과 다운로드 · 구글 시트</div>
+          <span class="opt" id="lastUpdatedLabel">업데이트 전</span>
+        </div>
+        <p class="card-sub">윈도우 엑셀(한글 깨짐 방지 UTF-8 BOM) CSV 다운로드와 연동 구글 시트 바로가기를 지원합니다.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btnDownloadCsv">CSV 다운로드 (엑셀용)</button>
+          <a class="btn btn-sheet btn-sm" href="https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">연동 구글 시트 열기 ↗</a>
+          <button type="button" class="btn btn-kakao btn-sm" id="btnCopySummary">카톡 집계 요약 복사</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnDownloadJson">JSON 백업</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyCsvText">CSV 텍스트 복사</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnPrint">인쇄 / PDF 저장</button>
+        </div>
+      </section>
+
+      <!-- 11-member Roster Checkboard -->
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">11명 슬롯별 응답 현황 (익명 코드 기준)</div>
+          <span class="opt" id="rosterRatio">0 / 11명 완료</span>
+        </div>
+        <div id="rosterGrid" class="roster-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">2월 토·일 날짜별 선호 현황</div>
+          <button type="button" class="pair-btn active" id="btnToggleMaybe">참석+미정 보기</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--primary);"></i>참석</span>
+          <span><i style="background:#8bb0b3;"></i>미정(조율)</span>
+        </div>
+        <div id="dateChart"></div>
+        <div id="dateInsight" class="callout" style="display:none;"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">희망 지역 &amp; 방 분리 가이드</div>
+          <span class="opt">참석·미정 기준</span>
+        </div>
+        <div id="regionChart"></div>
+        <div id="roomInsight" class="callout warn" style="display:none;"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title"><div class="card-title-left">출발지 분포 · 이벤트 선호</div></div>
+        <div id="originSummary" style="font-size:13px;color:var(--ink-sub);margin-bottom:10px;"></div>
+        <div id="eventChart"></div>
+      </section>
+
+      <section class="card no-print">
+        <div class="card-title">
+          <div class="card-title-left">카톡 답변 일괄 붙여넣기 집계기</div>
+          <span class="opt">보조 수단</span>
+        </div>
+        <p class="card-sub">연동 오류 시 단톡방의 <code>[87투표] ...</code> 메시지들을 한꺼번에 붙여넣어 자동 집계·다운로드할 수 있습니다.</p>
+        <textarea id="bulkPaste" placeholder="예시:&#10;[87투표] 이름:예시남1 | 성별:남 | 출발:천안 | 참석:참석 | 날짜:2/20(토),2/21(일) | 지역:천안 | 이동:자차(카풀 가능)(2석) | 이벤트:과거사진제출,노래방배틀 | 메모:삼겹살+회 좋아요"></textarea>
+        <div class="btn-row mt-8">
+          <button type="button" class="btn btn-sage btn-sm" id="btnParseBulk">자동 분석 후 목록에 반영</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearBulk">입력창 비우기</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">개별 응답 목록</div>
+          <span class="opt" id="tableCount">0건</span>
+        </div>
+        <div id="tableWrap"></div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 3: RESEARCHED LINKS ==================== -->
+    <main id="tab-links" class="panel">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">조사 링크 통합 모음 (숙소 · 교통 · 참고)</div>
+          <span class="opt">총 18개 링크</span>
+        </div>
+        <p class="card-sub">이전 조사에서 검증된 모든 숙소·철도/도로 거리·행사·사진 가이드 링크입니다. 아래 <b>[시트 연동]</b> 탭의 <code>setupAllSheets</code>를 실행하면 지정하신 구글 시트 <code>조사링크_숙소교통</code> 탭에도 하이퍼링크로 자동 생성됩니다.</p>
+        <div id="allLinksContainer"></div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 4: GOOGLE SHEET SETUP (PATH A) ==================== -->
+    <main id="tab-setup" class="panel">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">경로 A: 지정 구글 시트 1회 자동 구축 &amp; 실시간 연동</div>
+          <span class="opt">약 2~3분</span>
+        </div>
+        <div class="callout green" style="margin-top:6px;margin-bottom:12px;">
+          <b>연결 대상 구글 스프레드시트 (고정 설정됨)</b>
+          <div style="font-size:11.3px;word-break:break-all;margin:4px 0 8px;font-family:monospace;">https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0</div>
+          <a class="btn btn-sheet btn-sm" href="https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">이 스프레드시트 바로 열기 ↗</a>
+        </div>
+
+        <ol class="steps">
+          <li>위 버튼을 눌러 대상 구글 시트를 열고 <b>확장 프로그램 → Apps Script</b>를 클릭합니다.</li>
+          <li>기존 내용을 지우고 아래 <b>[Code.gs 전체 복사]</b> 코드를 붙여넣은 뒤 저장(Ctrl+S)합니다.</li>
+          <li>상단 실행 함수 드롭다운에서 <b><code>setupAllSheets</code></b>를 선택하고 <b>▶ 실행</b>을 1회 누릅니다(권한 허용 진행).<br />
+            → <b>4개 탭(<code>투표응답</code> · <code>집계대시보드</code> · <code>익명코드_체크</code> · <code>조사링크_숙소교통</code>)</b>, 자동 수식, 익명 슬롯 11개(남1~남8·여1~여3), 18개 하이퍼링크, 천안 vs 공주 예산표가 3초 만에 자동 완성됩니다!</li>
+          <li>우측 상단 <b>배포 → 새 배포 → 유형: 웹 앱</b> → 실행 주체 <b>나</b>, 액세스 권한 <b>모든 사용자(Anyone)</b>로 배포한 뒤 발급된 <code>.../exec</code> URL을 아래 칸에 붙여넣어 저장하세요.</li>
+        </ol>
+
+        <label class="field-label" for="apiUrlInput">Google Apps Script 웹 앱 URL</label>
+        <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="btn-row mt-8">
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveApi">URL 저장 &amp; 연결 테스트</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearApi">연동 해제</button>
+        </div>
+
+        <div id="shareLinkWrap" class="callout" style="display:none;">
+          <b>친구 공유용 실시간 연동 링크 생성됨:</b>
+          <div id="shareLinkText" style="word-break:break-all;font-size:11.4px;margin:5px 0;font-family:monospace;"></div>
+          <button type="button" class="btn btn-kakao btn-sm" id="btnCopyShareLink">실시간 연동 링크 복사</button>
+          <div class="footnote">※ GitHub Pages에 영구 배포할 때는 HTML 소스 <b id="defLineHint"></b>의 <code>DEFAULT_API_URL = ""</code> 안에 <code>.../exec</code> URL을 직접 넣고 올리면 <code>?api=</code> 없이 짧은 주소로 동작합니다.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">구글 Apps Script 코드 (Code.gs — 시트 4탭 자동 생성 포함)</div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyGas">Code.gs 전체 복사</button>
+        </div>
+        <pre id="gasCode" class="code-box"></pre>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">단톡방 공지 문구 복사</div>
+          <button type="button" class="btn btn-kakao btn-sm" id="btnCopyNotice">공지 복사</button>
+        </div>
+        <div id="noticePreview" class="copy-pre"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title"><div class="card-title-left">미리보기 테스트 &amp; 로컬 초기화</div></div>
+        <p class="card-sub">배포 전에 예시 응답으로 차트·11명 체크보드·CSV 다운로드를 미리 테스트할 수 있습니다.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btnLoadDemo">예시 응답 6명 넣기</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnResetLocal">로컬 데이터 초기화</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    // =========================================================================
+    // [주최자 고정 설정]
+    // 1) 연결할 구글 스프레드시트 URL (고정됨)
+    const TARGET_SHEET_URL = "https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0";
+    // 2) Apps Script 웹 앱 배포 후 발급받은 .../exec URL을 아래 따옴표 안에 넣으면
+    //    GitHub Pages 배포 시 모든 단톡방 멤버가 별도 설정 없이 실시간 연동됩니다.
+    const DEFAULT_API_URL = "";
+    // =========================================================================
+
+    const STORAGE_KEY = "trip87_2027_feb_votes_v3_anon";
+    const API_STORAGE_KEY = "trip87_2027_feb_api_url_v2";
+
+    // 개인정보 보호용 익명 슬롯 11개 (남8 · 여3 — 실명·거주지 사전 매핑 제거)
+    const MEMBERS = [
+      { name: "남1", gender: "남", origin: "", note: "" },
+      { name: "남2", gender: "남", origin: "", note: "" },
+      { name: "남3", gender: "남", origin: "", note: "" },
+      { name: "남4", gender: "남", origin: "", note: "" },
+      { name: "남5", gender: "남", origin: "", note: "" },
+      { name: "남6", gender: "남", origin: "", note: "" },
+      { name: "남7", gender: "남", origin: "", note: "" },
+      { name: "남8", gender: "남", origin: "", note: "" },
+      { name: "여1", gender: "여", origin: "", note: "" },
+      { name: "여2", gender: "여", origin: "", note: "" },
+      { name: "여3", gender: "여", origin: "", note: "" }
+    ];
+
+    // 2027년 2월 실제 달력 기준 주말 (Python calendar 검증 완료)
+    const WEEKENDS = [
+      { week: "1주차", tag: "설 연휴 주간 확인", tagClass: "", dates: [{ key: "2/6(토)", day: "2/6", dow: "토", cls: "sat" }, { key: "2/7(일)", day: "2/7", dow: "일", cls: "sun" }] },
+      { week: "2주차", tag: "설 연휴 직후 확인", tagClass: "", dates: [{ key: "2/13(토)", day: "2/13", dow: "토", cls: "sat" }, { key: "2/14(일)", day: "2/14", dow: "일", cls: "sun" }] },
+      { week: "3주차", tag: "추천 주말", tagClass: "best", dates: [{ key: "2/20(토)", day: "2/20", dow: "토", cls: "sat" }, { key: "2/21(일)", day: "2/21", dow: "일", cls: "sun" }] },
+      { week: "4주차", tag: "추천 주말", tagClass: "best", dates: [{ key: "2/27(토)", day: "2/27", dow: "토", cls: "sat" }, { key: "2/28(일)", day: "2/28", dow: "일", cls: "sun" }] }
+    ];
+    const ALL_DATES = WEEKENDS.flatMap(w => w.dates.map(d => d.key));
+
+    // 조사 완료된 전체 링크 디렉터리 (총 18개 외부 검증 링크)
+    const ALL_RESEARCH_LINKS = [
+      { group: "숙소 후보 (독채 · 남여 분리 · 밤샘 가능)", tag: "1차·천안", tagCls: "", title: "천안 스테이118-1 (병천면 독채)", desc: "700평 단독 정원 · 침실 2(퀸침대2+폴딩매트6) · 화장실 2 · 주차 8대 · 방음 노래방·실내 바비큐. 토 10명 약 52만 원 / 일~목 42만 원 (최대 10인, 11명은 유선 문의).", url: "https://stay118.com/group/" },
+      { group: "숙소 후보 (독채 · 남여 분리 · 밤샘 가능)", tag: "1차·대안", tagCls: "", title: "예산 가야산관광펜션 (덕숭산 인근)", desc: "독채 · 방 4개(침대 4) · 화장실 2 · 개별 바비큐. 수덕사 차 8분, 예당호·예산시장 차 10분 (11명 최종 요금·노래방 허용 시간 유선 확인 필요).", url: "https://nol.yanolja.com/stay/domestic/10056291?adultCount=2&checkInDate=2026-06-20&checkOutDate=2026-06-21&srpKeyword=%EC%98%88%EC%82%B0&utm_source=pseo&utm_campaign=PSEO-domestic-accommodation&utm_content=%EC%B6%A9%EB%82%A8-%EC%98%88%EC%82%B0%EA%B5%B0-%EA%B7%BC%EC%B2%98-%ED%8E%9C%EC%85%98-%ED%92%80%EB%B9%8C%EB%9D%BC-%EC%B6%94%EC%B2%9C&trackcode=mkt_pseo" },
+      { group: "숙소 후보 (독채 · 남여 분리 · 밤샘 가능)", tag: "2차·공주", tagCls: "warm", title: "공주 소랭이시냇가 (정안면 월산리 544-1)", desc: "A·B동 각 45평 복층 독채 · 기준 8 / 최대 12인 · 방 3개 · 화장실 2 · 거실 · 개별 바비큐 · 노래방 · 개울가. 11명 약 36~48만 원대(미온수 실내풀 5만 원 선택).", url: "https://www.yeogi.com/domestic-accommodations/70849" },
+      { group: "숙소 후보 (독채 · 남여 분리 · 밤샘 가능)", tag: "2차·대안A", tagCls: "warm", title: "공주 솔몰아 독채 펜션 (에어비앤비)", desc: "400평 부지 34평 독채 · 방 3개 · 화장실 2 · 바비큐 & 노래방 완비. 청소비·수수료 포함 11명 총액 비교 필요.", url: "https://www.airbnb.co.kr/rooms/1454809448398831161" },
+      { group: "숙소 후보 (독채 · 남여 분리 · 밤샘 가능)", tag: "2차·대안B", tagCls: "warm", title: "영동 스테이월류 (황간면 우매리 580)", desc: "독채 · 방 3개+거실/부엌 분리 · 넓은 마당 · 노래방 · 안마의자 · 세탁건조기(월류봉 인근). 대구 참석 비중 높을 때 교체 카드.", url: "https://www.yeogi.com/domestic-accommodations/91373" },
+
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "공식예매", tagCls: "sage", title: "코레일 공식 열차운임·시간표", desc: "2027년 일자별 실제 KTX·ITX 시간표 및 잔여석 예매 확인.", url: "https://www.korail.com/ticket/reserve/train-timeTable" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "수도권", tagCls: "sage", title: "김포시 ↔ 천안시 거리·경로 (Rome2Rio)", desc: "약 109.2km (대전 대비 약 67km 단축), 대중교통 약 2시간 9분.", url: "https://www.rome2rio.com/ko/s/%EA%B9%80%ED%8F%AC%EC%8B%9C/%EC%B2%9C%EC%95%88%EC%8B%9C" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "수도권", tagCls: "sage", title: "김포시 ↔ 아산시 거리·경로 (Rome2Rio)", desc: "약 108km / 약 1시간 24분 (천안아산역 연계).", url: "https://www.rome2rio.com/ko/s/%EA%B9%80%ED%8F%AC%EC%8B%9C/%EC%95%84%EC%82%B0%EC%8B%9C" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "비교참고", tagCls: "sage", title: "김포시 ↔ 대전 거리·경로 (Rome2Rio)", desc: "약 176km / 자차 2시간 23분(주말 정체 시 ~3시간대). 1박 2일 왕복 피로도 높음.", url: "https://www.rome2rio.com/ko/s/%EB%8C%80%EC%A0%84/%EA%B9%80%ED%8F%AC%EC%8B%9C" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "영남권", tagCls: "sage", title: "동대구 → 천안아산 KTX 시간표 (코리아차트)", desc: "직통 최단 1시간 6~19분, 약 26,400~29,300원.", url: "https://info.koreacharts.com/traintime/10029/10203/contents.html" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "호남권", tagCls: "sage", title: "익산역 → 천안아산역 KTX 시간표", desc: "최단 36분, 하루 38회, 약 16,900~18,500원 (서대전행 대비 약 20분 단축).", url: "https://metro-time-info.appspot.com/train/%EC%9D%B5%EC%82%B0/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0-%EA%B8%B0%EC%B0%A8-%EC%8B%9C%EA%B0%84%ED%91%9C" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "호남권", tagCls: "sage", title: "전주역 → 천안아산역 KTX 시간표", desc: "최단 57분, 하루 9회, 약 19,200~20,500원.", url: "https://metro-time-info.appspot.com/train/%EC%A0%84%EC%A3%BC/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0-%EA%B8%B0%EC%B0%A8-%EC%8B%9C%EA%B0%84%ED%91%9C" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "공주행", tagCls: "sage", title: "대구 ↔ 공주시 거리·경로 (Rome2Rio)", desc: "자차 약 169.9km / 약 2시간 18분 (환승 약 2시간 28분).", url: "https://www.rome2rio.com/ko/s/%EB%8C%80%EA%B5%AC/%EA%B3%B5%EC%A3%BC%EC%8B%9C" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "공주행", tagCls: "sage", title: "익산역 → 공주역 열차 시간표 (아사마루)", desc: "약 18~20분 (약 7,500원).", url: "https://train.asamaru.net/%EC%8B%9C%EA%B0%84%ED%91%9C/%EC%9D%B5%EC%82%B0%EC%97%AD-%ED%98%B8%EB%82%A8%EC%84%A0-%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84/%EC%B6%9C%EB%B0%9C/%EA%B3%B5%EC%A3%BC%EC%97%AD-%ED%98%B8%EB%82%A8%EC%84%A0/%EB%8F%84%EC%B0%A9/" },
+      { group: "교통 · 거리 · 열차 시간표 검증", tag: "초안참고", tagCls: "sage", title: "당진 → 대전 고속버스 시간표 (아사마루)", desc: "하루 16회, 약 1시간 30분 (일반 8,600 / 우등 12,500원).", url: "https://transportation.asamaru.net/%EA%B3%A0%EC%86%8D%EB%B2%84%EC%8A%A4/%EC%8B%9C%EA%B0%84%ED%91%9C/%EB%8B%B9%EC%A7%84%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90/%EC%B6%9C%EB%B0%9C/%EB%8C%80%EC%A0%84%EB%B3%B5%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90/%EB%8F%84%EC%B0%A9/" },
+
+      { group: "기획 참고 · 행사 · 포토북 가이드", tag: "숙소참고", tagCls: "", title: "공주한옥마을 공식 안내", desc: "개별동·단체동 분리 구조, 정원 초과 1인 10,000원 (한옥 감성 초안).", url: "https://www.gongju.go.kr/hanok/sub02_02_01_01.do" },
+      { group: "기획 참고 · 행사 · 포토북 가이드", tag: "2차행사", tagCls: "warm", title: "공주 국가유산 야행 공식 사이트", desc: "2026년 9/4~6 개최 패턴 기준 — 2027년 9월 첫째 주 시너지 참고.", url: "https://gongju-culturenight.com/" },
+      { group: "기획 참고 · 행사 · 포토북 가이드", tag: "추억기록", tagCls: "sage", title: "스냅스 여행 사진 정리·포토북 가이드", desc: "30~50장 선별 기준 및 매년 같은 규격 시리즈 포토북 제작 가이드.", url: "https://www.snaps.com/blog/summer-family-trip-photo-album-guide-2026/" }
+    ];
+
+    // 지역별 상세 데이터 (숙소 링크 + 교통 시간표 링크 + 예산 + 이벤트 일괄)
+    const REGION_DATA = {
+      "천안": {
+        themeClass: "",
+        title: "천안 (병천 외곽 / 예산 대안) — 한눈에 보기",
+        subtitle: "밤샘 소음 자유 · 수도권 최단",
+        stays: [
+          {
+            primary: true,
+            name: "천안 스테이118-1 (병천면 독채)",
+            badge: "1순위 · 방음 노래방",
+            badgeCls: "",
+            desc: "700평 단독 정원 · 침실 2개(퀸 침대 2 + 폴딩 매트 6) · 화장실 2개 · 주차 약 8대. 창문 닫으면 방음되는 노래방 + 실내 바비큐장 완비. 토·공휴일 전날 10명 약 52만 원 / 일~목 42만 원. ※ 최대 10인 기준이라 11명 입실은 전화 문의 필수(8~10명 시 특히 적합).",
+            links: [{ label: "스테이118-1 공식 안내 ↗", url: "https://stay118.com/group/" }]
+          },
+          {
+            primary: false,
+            name: "예산 가야산관광펜션 (덕숭산 인근 독채 대안)",
+            badge: "대안 · 방 4개 다실 분리",
+            badgeCls: "alt",
+            desc: "독채 + 방 4개(침대 4) + 화장실 2개 + 개별 바비큐. 수덕사 차 8분, 예당호·예산시장 차 10분. 각자 조용한 방에서 자는 구조를 우선할 때 최적(11명 최종 요금·노래방 허용 시간 유선 확인 권장).",
+            links: [{ label: "가야산관광펜션 (NOL) ↗", url: "https://nol.yanolja.com/stay/domestic/10056291?adultCount=2&checkInDate=2026-06-20&checkOutDate=2026-06-21&srpKeyword=%EC%98%88%EC%82%B0&utm_source=pseo&utm_campaign=PSEO-domestic-accommodation&utm_content=%EC%B6%A9%EB%82%A8-%EC%98%88%EC%82%B0%EA%B5%B0-%EA%B7%BC%EC%B2%98-%ED%8E%9C%EC%85%98-%ED%92%80%EB%B9%8C%EB%9D%BC-%EC%B6%94%EC%B2%9C&trackcode=mkt_pseo" }]
+          }
+        ],
+        budgetRows: [
+          { item: "독채 숙박비 (추가 인원 포함)", amount: "약 52만 원", note: "토 10명 기준 (스테이118-1)" },
+          { item: "대형마트 장보기 (바비큐·회·안주·주류·해장)", amount: "약 65~70만 원", note: "1인 약 6~6.5만 원, 식당 대비 푸짐" },
+          { item: "숯·장작·일회용품·음료", amount: "약 8~10만 원", note: "숙소 현장 결제 여부 체크" },
+          { item: "추억 이벤트·필름카메라·포토북", amount: "약 10~12만 원", note: "사진 전시 소품·경품 포함" },
+          { item: "예비비 (카풀 유류비·추가 주류)", amount: "약 5~10만 원", note: "장거리 운전자 톨비·주유비 일부 보전" }
+        ],
+        budgetTotal: "약 140~150만 원",
+        routes: [
+          { place: "김포 → 천안 / 아산", time: "약 109.2km (대전 대비 67km 단축) / 아산 ~1시간 24분", url: "https://www.rome2rio.com/ko/s/%EA%B9%80%ED%8F%AC%EC%8B%9C/%EC%B2%9C%EC%95%88%EC%8B%9C", label: "경로 보기 ↗" },
+          { place: "익산 → 천안아산역", time: "KTX 최단 36분 (하루 38회, ~16,900~18,500원)", url: "https://metro-time-info.appspot.com/train/%EC%9D%B5%EC%82%B0/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0-%EA%B8%B0%EC%B0%A8-%EC%8B%9C%EA%B0%84%ED%91%9C", label: "시간표 보기 ↗" },
+          { place: "전주 → 천안아산역", time: "KTX 최단 57분 (하루 9회, ~19,200~20,500원)", url: "https://metro-time-info.appspot.com/train/%EC%A0%84%EC%A3%BC/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0-%EA%B8%B0%EC%B0%A8-%EC%8B%9C%EA%B0%84%ED%91%9C", label: "시간표 보기 ↗" },
+          { place: "동대구 → 천안아산역", time: "KTX 직통 최단 1시간 6~19분 (~26,400~29,300원)", url: "https://info.koreacharts.com/traintime/10029/10203/contents.html", label: "시간표 보기 ↗" }
+        ],
+        events: [
+          "거실 벽 ‘87년생 타임머신’ 세팅 (~2만 원): 10~20대 흑역사 사진 사전 수집 후 출력·전시",
+          "‘그때 그 노래’ 밤샘 노래방 배틀: 2000~2009년 애창곡 한정, 최저점 팀 아침 라면·분리수거 담당",
+          "입실 1시간 내 고정 삼각대 단체 풀샷 5장 + 과거 사진 동일 포즈 리메이크 + 필름카메라 2대",
+          "‘2027년 가을의 나에게’ 미니 타임캡슐 엽서 작성 + 드레스코드 포인트(데님/베이지&블랙)",
+          "IC→대형마트→독채 직행으로 주말 웨이팅 회피 + 장거리 운전자 카풀 유류비 소액 보전"
+        ],
+        extraLinks: [
+          { label: "코레일 공식 시간표·예매 ↗", url: "https://www.korail.com/ticket/reserve/train-timeTable" },
+          { label: "포토북·사진 정리 가이드 ↗", url: "https://www.snaps.com/blog/summer-family-trip-photo-album-guide-2026/" }
+        ]
+      },
+      "공주": {
+        themeClass: "gongju",
+        title: "공주 (정안면 / 정안IC 축) — 한눈에 보기",
+        subtitle: "방 3개 이상 분리 · 마당·개울가",
+        stays: [
+          {
+            primary: true,
+            name: "공주 소랭이시냇가 (정안면 월산리 544-1)",
+            badge: "1순위 · 방 3개·최대 12인",
+            badgeCls: "warm",
+            desc: "A·B동 각 45평 복층 독채 · 기준 8 / 최대 12인(11명 여유!). 방 3개(여 1방 + 남 2방 분산) + 화장실 2 + 거실 + 개별 바비큐 + 노래방 + 개울가. 공개 판매가 약 29.9~42만 원 + 초과 1인 2만 원(11명 약 36~48만 원대).",
+            links: [{ label: "소랭이시냇가 (여기어때) ↗", url: "https://www.yeogi.com/domestic-accommodations/70849" }]
+          },
+          {
+            primary: false,
+            name: "솔몰아 독채 펜션 (에어비앤비 대안 A)",
+            badge: "대안 · 400평 마당 독채",
+            badgeCls: "alt",
+            desc: "400평 부지 34평 독채 · 방 3 · 화장실 2 · 바비큐 & 노래방. 청소비·수수료 포함 11명 총액 비교 권장.",
+            links: [{ label: "솔몰아 (에어비앤비) ↗", url: "https://www.airbnb.co.kr/rooms/1454809448398831161" }]
+          },
+          {
+            primary: false,
+            name: "영동 스테이월류 (대구 배려 대안 B)",
+            badge: "영남 참석 많을 때",
+            badgeCls: "alt",
+            desc: "독채 · 방 3+거실/부엌 분리 · 넓은 마당 · 노래방 · 안마의자 · 세탁건조기(월류봉 인근). 김포·당진 거리는 증가.",
+            links: [{ label: "스테이월류 (여기어때) ↗", url: "https://www.yeogi.com/domestic-accommodations/91373" }]
+          }
+        ],
+        budgetRows: [
+          { item: "독채 숙박비 (추가 인원 포함)", amount: "약 38~48만 원", note: "11명 기준 (소랭이시냇가 공개가 반영)" },
+          { item: "대형마트 장보기 (바비큐·회·안주·주류·해장)", amount: "약 65~70만 원", note: "1인 약 6~6.5만 원, 식당 대비 푸짐" },
+          { item: "숯·장작·일회용품·음료", amount: "약 8~10만 원", note: "미온수 실내풀(5만) 미선택 기준" },
+          { item: "추억 이벤트·필름카메라·연간 포토북", amount: "약 15만 원", note: "1·2차 통합 규격 앨범 포함" },
+          { item: "예비비 (카풀 유류비·추가 주류)", amount: "약 5~10만 원", note: "장거리 운전자 톨비·주유비 일부 보전" }
+        ],
+        budgetTotal: "약 131~150만 원",
+        routes: [
+          { place: "익산 → 공주역", time: "KTX 약 18~20분 (~7,500원) · 정류소 택시 연계", url: "https://train.asamaru.net/%EC%8B%9C%EA%B0%84%ED%91%9C/%EC%9D%B5%EC%82%B0%EC%97%AD-%ED%98%B8%EB%82%A8%EC%84%A0-%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84/%EC%B6%9C%EB%B0%9C/%EA%B3%B5%EC%A3%BC%EC%97%AD-%ED%98%B8%EB%82%A8%EC%84%A0/%EB%8F%84%EC%B0%A9/", label: "시간표 보기 ↗" },
+          { place: "대구 → 공주시", time: "자차 약 169.9km (~2시간 18분) · 환승 ~2시간 28분", url: "https://www.rome2rio.com/ko/s/%EB%8C%80%EA%B5%AC/%EA%B3%B5%EC%A3%BC%EC%8B%9C", label: "경로 보기 ↗" },
+          { place: "김포 → 천안 / 아산", time: "정안IC 연계 전 천안아산역 픽업 카풀 참고 (~109km)", url: "https://www.rome2rio.com/ko/s/%EA%B9%80%ED%8F%AC%EC%8B%9C/%EC%95%84%EC%82%B0%EC%8B%9C", label: "거리 보기 ↗" },
+          { place: "코레일 통합 예매", time: "공주역·천안아산역 일자별 KTX 확인", url: "https://www.korail.com/ticket/reserve/train-timeTable", label: "코레일 열기 ↗" }
+        ],
+        events: [
+          "거실·마루 ‘87년생 타임머신’ 사진 벽 전시 + 10~20대 시절 사진 동일 구도 리메이크",
+          "‘그때 그 노래’ 밤샘 노래방 배틀 (2000~2009년 애창곡 라운드)",
+          "조용한 시골 마당·개울가 스냅 + 일회용 필름카메라 2대(남·여 방 및 야외 담당)",
+          "10년 주기(40→45세) 타임캡슐 편지 봉인: ‘2032년 마흔다섯의 우리에게’",
+          "화이트&데님 드레스코드 + 매년 같은 규격 시리즈 포토북 제작"
+        ],
+        extraLinks: [
+          { label: "공주한옥마을 공식 안내(초안 참고) ↗", url: "https://www.gongju.go.kr/hanok/sub02_02_01_01.do" },
+          { label: "공주 국가유산 야행(9월 행사 참고) ↗", url: "https://gongju-culturenight.com/" },
+          { label: "포토북·사진 정리 가이드 ↗", url: "https://www.snaps.com/blog/summer-family-trip-photo-album-guide-2026/" }
+        ]
+      }
+    };
+
+    // Google Apps Script (Code.gs) — 지정 스프레드시트 4탭 자동 생성(setupAllSheets) + 실시간 입출력
+    const GAS_CODE_TEMPLATE = `// [27기(87년생) 모임 투표] 경로 A: Google Sheets 자동 구축 + 실시간 API
+// 1) 편집기에 붙여넣고 저장 후, 상단 함수 목록에서 setupAllSheets 를 1회 [실행]하세요.
+//    → 투표응답 / 집계대시보드 / 익명코드_체크 / 조사링크_숙소교통 4개 탭이 자동 생성됩니다!
+// 2) 우측 상단 [배포 → 새 배포 → 웹 앱] (실행 주체: 나 / 액세스: 모든 사용자) 후 .../exec URL을 HTML에 입력하세요.
+
+const TARGET_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1aF4dJovGzgyr0D2c-uJ-wikVhlp48Y8BFxWBie3g9V4/edit?gid=0#gid=0';
+const SHEET_RESP = '투표응답';
+const HEADERS = ['타임스탬프', '닉네임/코드', '성별', '출발지역', '참석여부', '희망날짜', '희망지역', '기타지역', '이동수단', '카풀좌석', '추억이벤트', '메모'];
+
+function getSS_() {
+  try {
+    return SpreadsheetApp.openByUrl(TARGET_SHEET_URL);
+  } catch (e) {
+    return SpreadsheetApp.getActiveSpreadsheet();
+  }
+}
+
+function getRespSheet_(ss) {
+  let sh = ss.getSheetByName(SHEET_RESP);
+  if (!sh) {
+    const s1 = ss.getSheetByName('시트1');
+    sh = (s1 && s1.getLastRow() === 0) ? s1.setName(SHEET_RESP) : ss.insertSheet(SHEET_RESP);
+  }
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
+      .setFontWeight('bold').setBackground('#1f4548').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+    const widths = [135, 85, 55, 90, 75, 190, 70, 130, 125, 70, 180, 220];
+    widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  }
+  return sh;
+}
+
+function setupAllSheets() {
+  const ss = getSS_();
+  getRespSheet_(ss);
+
+  // 2. 집계대시보드
+  let dash = ss.getSheetByName('집계대시보드') || ss.insertSheet('집계대시보드');
+  dash.clear();
+  dash.getRange('A1:E1').merge().setValue('27기(87년생) 2027년 1차(2월) 수요 조사 실시간 집계')
+    .setFontWeight('bold').setFontSize(13).setBackground('#1f4548').setFontColor('#ffffff');
+
+  const kpiRows = [
+    ['구분', '인원/수치', '비고'],
+    ['총 응답 수 (기준 11명)', '=COUNTA(투표응답!B2:B)', '남8·여3 총 11명'],
+    ['참석 확정', '=COUNTIF(투표응답!E2:E,"참석")', '="남 "&COUNTIFS(투표응답!E2:E,"참석",투표응답!C2:C,"남")&" / 여 "&COUNTIFS(투표응답!E2:E,"참석",투표응답!C2:C,"여")'],
+    ['미정(조율)', '=COUNTIF(투표응답!E2:E,"미정")', '일정 조율 가능'],
+    ['불참', '=COUNTIF(투표응답!E2:E,"불참")', ''],
+    ['최대 예상 인원(참석+미정)', '=COUNTIF(투표응답!E2:E,"참석")+COUNTIF(투표응답!E2:E,"미정")', '방 분리 산정 기준'],
+    ['카풀 가능 총 좌석', '=IFERROR(SUMIFS(투표응답!J2:J,투표응답!E2:E,"<>불참"),0)', '불참자 제외 합계'],
+    ['방 분리·숙소 자동 권고', '=IF(B8=0,"투표 대기 중",IF(B8>=11,"스테이118-1(최대 10인) 전화 문의 필수! 공주 소랭이시냇가(최대 12인) 또는 예산 가야산관광펜션(방 4) 우선 검토","여성 방 1개 + 남성 방 분산 독채 적합"))', '']
+  ];
+  dash.getRange(3, 1, kpiRows.length, 3).setValues(kpiRows);
+  dash.getRange('A3:C3').setFontWeight('bold').setBackground('#e6efef');
+
+  // 날짜별 집계 (2월 토·일 8일)
+  dash.getRange('A12:E12').setValues([['2월 토·일 날짜', '참석', '미정', '합계(참석+미정)', '비고']]).setFontWeight('bold').setBackground('#e6efef');
+  const dates = ['2/6(토)','2/7(일)','2/13(토)','2/14(일)','2/20(토)','2/21(일)','2/27(토)','2/28(일)'];
+  const notes = ['설 연휴 주간 확인','설 연휴 주간 확인','설 직후 확인','설 직후 확인','추천 주말','추천 주말','추천 주말','추천 주말'];
+  const dateVals = dates.map((d, idx) => {
+    const r = 13 + idx;
+    return [
+      d,
+      '=COUNTIFS(투표응답!$E$2:$E,"참석",투표응답!$F$2:$F,"*"&A' + r + '&"*")',
+      '=COUNTIFS(투표응답!$E$2:$E,"미정",투표응답!$F$2:$F,"*"&A' + r + '&"*")',
+      '=B' + r + '+C' + r,
+      notes[idx]
+    ];
+  });
+  dash.getRange(13, 1, dateVals.length, 5).setValues(dateVals);
+
+  // 지역별 집계
+  dash.getRange('A22:C22').setValues([['희망 지역 (참석+미정)', '인원', '비율']]).setFontWeight('bold').setBackground('#e6efef');
+  const regs = ['천안','공주','기타'].map((rg, idx) => {
+    const r = 23 + idx;
+    return [
+      rg,
+      '=COUNTIFS(투표응답!$E$2:$E,"참석",투표응답!$G$2:$G,A' + r + ')+COUNTIFS(투표응답!$E$2:$E,"미정",투표응답!$G$2:$G,A' + r + ')',
+      '=IFERROR(B' + r + '/$B$8,0)'
+    ];
+  });
+  dash.getRange(23, 1, 3, 3).setValues(regs);
+  dash.getRange('C23:C25').setNumberFormat('0.0%');
+
+  // 이벤트별 집계
+  dash.getRange('A27:B27').setValues([['추억 이벤트 선호 (참석+미정)', '인원']]).setFontWeight('bold').setBackground('#e6efef');
+  const evs = ['과거사진제출','노래방배틀','타임캡슐','필름카메라','드레스코드'].map((ev, idx) => {
+    const r = 28 + idx;
+    return [
+      ev,
+      '=COUNTIFS(투표응답!$E$2:$E,"참석",투표응답!$K$2:$K,"*"&A' + r + '&"*")+COUNTIFS(투표응답!$E$2:$E,"미정",투표응답!$K$2:$K,"*"&A' + r + '&"*")'
+    ];
+  });
+  dash.getRange(28, 1, 5, 2).setValues(evs);
+  [210, 140, 260, 120, 140].forEach((w, i) => dash.setColumnWidth(i + 1, w));
+
+  // 3. 익명코드_체크 (개인정보 보호: 실명 대신 익명 코드 남1~남8·여1~여3 사용)
+  // ※ 실제 인원 매칭이 필요할 경우 외부 HTML이 아닌 비공개 구글 시트 안에서만 별도 관리하세요.
+  let roster = ss.getSheetByName('익명코드_체크') || ss.insertSheet('익명코드_체크');
+  roster.clear();
+  const rHeaders = ['닉네임/코드', '성별', '제출여부', '출발지역(응답)', '참석여부', '희망날짜', '희망지역', '이동수단', '카풀좌석', '메모'];
+  roster.getRange(1, 1, 1, rHeaders.length).setValues([rHeaders])
+    .setFontWeight('bold').setBackground('#1f4548').setFontColor('#ffffff');
+  roster.setFrozenRows(1);
+  const members = [
+    ['남1','남'],['남2','남'],['남3','남'],['남4','남'],
+    ['남5','남'],['남6','남'],['남7','남'],['남8','남'],
+    ['여1','여'],['여2','여'],['여3','여']
+  ];
+  const rRows = members.map((m, i) => {
+    const r = i + 2;
+    return [
+      m[0], m[1],
+      '=IF(COUNTIF(투표응답!$B$2:$B,A' + r + ')>0,"제출완료","미제출")',
+      '=IFERROR(INDEX(투표응답!$D$2:$D,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")',
+      '=IFERROR(INDEX(투표응답!$E$2:$E,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")',
+      '=IFERROR(INDEX(투표응답!$F$2:$F,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")',
+      '=IFERROR(INDEX(투표응답!$G$2:$G,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")',
+      '=IFERROR(INDEX(투표응답!$I$2:$I,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")',
+      '=IFERROR(INDEX(투표응답!$J$2:$J,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")',
+      '=IFERROR(INDEX(투표응답!$L$2:$L,MATCH(A' + r + ',투표응답!$B$2:$B,0)),"")'
+    ];
+  });
+  roster.getRange(2, 1, rRows.length, rHeaders.length).setValues(rRows);
+  [95, 55, 85, 100, 80, 190, 75, 125, 70, 210].forEach((w, i) => roster.setColumnWidth(i + 1, w));
+
+  // 4. 조사링크_숙소교통 + 예산 비교표
+  let links = ss.getSheetByName('조사링크_숙소교통') || ss.insertSheet('조사링크_숙소교통');
+  links.clear();
+  links.getRange(1, 1, 1, 5).setValues([['구분', '항목명', '핵심 요약', '바로가기 링크', '비고']])
+    .setFontWeight('bold').setBackground('#1f4548').setFontColor('#ffffff');
+  links.setFrozenRows(1);
+  const linkData = [
+    ['숙소(1차·천안)','천안 스테이118-1 (병천면 독채)','700평 단독정원, 방2/화장실2, 방음 노래방·실내 바비큐. 토 10명 약 52만 원','https://stay118.com/group/','최대 10인(11명 전화문의 필수)'],
+    ['숙소(1차·대안)','예산 가야산관광펜션 (덕숭산 인근)','독채, 방4(침대4)/화장실2/개별 바비큐. 수덕사 차 8분, 예당호 차 10분','https://nol.yanolja.com/stay/domestic/10056291?adultCount=2&checkInDate=2026-06-20&checkOutDate=2026-06-21&srpKeyword=%EC%98%88%EC%82%B0&utm_source=pseo&utm_campaign=PSEO-domestic-accommodation&utm_content=%EC%B6%A9%EB%82%A8-%EC%98%88%EC%82%B0%EA%B5%B0-%EA%B7%BC%EC%B2%98-%ED%8E%9C%EC%85%98-%ED%92%80%EB%B9%8C%EB%9D%BC-%EC%B6%94%EC%B2%9C&trackcode=mkt_pseo','다실 분리 우선 시 추천'],
+    ['숙소(2차·공주)','공주 소랭이시냇가 (정안면 월산리)','A·B동 45평 복층, 기준8/최대12, 방3/화장실2/노래방/개울가','https://www.yeogi.com/domestic-accommodations/70849','11명 약 36~48만 원대'],
+    ['숙소(2차·대안A)','공주 솔몰아 독채 펜션 (에어비앤비)','400평 부지 34평 독채, 방3/화장실2/바비큐/노래방','https://www.airbnb.co.kr/rooms/1454809448398831161','11명 총액 비교 필요'],
+    ['숙소(2차·대안B)','영동 스테이월류 (황간면 우매리)','독채, 방3+거실/부엌 분리, 안마의자·노래방 (월류봉 인근)','https://www.yeogi.com/domestic-accommodations/91373','대구 참석 많을 때 교체 카드'],
+    ['교통(공식)','코레일 공식 열차운임·시간표','2027년 일자별 KTX·ITX 시간표 및 예매','https://www.korail.com/ticket/reserve/train-timeTable','예매 전 변동 확인'],
+    ['교통(검증)','김포시 ↔ 천안시 거리·경로 (Rome2Rio)','약 109.2km (대전 대비 약 67km 단축)','https://www.rome2rio.com/ko/s/%EA%B9%80%ED%8F%AC%EC%8B%9C/%EC%B2%9C%EC%95%88%EC%8B%9C','수도권 부담 대폭 완화'],
+    ['교통(검증)','김포시 ↔ 아산시 거리·경로 (Rome2Rio)','약 108km / 약 1시간 24분','https://www.rome2rio.com/ko/s/%EA%B9%80%ED%8F%AC%EC%8B%9C/%EC%95%84%EC%82%B0%EC%8B%9C','천안아산역 연계'],
+    ['교통(검증)','김포시 ↔ 대전 거리·경로 (Rome2Rio)','약 176km / 자차 2시간 23분(정체 시 ~3시간대)','https://www.rome2rio.com/ko/s/%EB%8C%80%EC%A0%84/%EA%B9%80%ED%8F%AC%EC%8B%9C','1박2일 피로도 비교 기준'],
+    ['교통(검증)','동대구 → 천안아산 KTX 시간표','직통 최단 1시간 6~19분, 약 26,400~29,300원','https://info.koreacharts.com/traintime/10029/10203/contents.html','영남권 무환승 허브'],
+    ['교통(검증)','익산역 → 천안아산역 KTX 시간표','최단 36분, 하루 38회, 약 16,900~18,500원','https://metro-time-info.appspot.com/train/%EC%9D%B5%EC%82%B0/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0-%EA%B8%B0%EC%B0%A8-%EC%8B%9C%EA%B0%84%ED%91%9C','서대전행 대비 약 20분 단축'],
+    ['교통(검증)','전주역 → 천안아산역 KTX 시간표','최단 57분, 하루 9회, 약 19,200~20,500원','https://metro-time-info.appspot.com/train/%EC%A0%84%EC%A3%BC/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0-%EA%B8%B0%EC%B0%A8-%EC%8B%9C%EA%B0%84%ED%91%9C','서대전행 대비 단축'],
+    ['교통(검증)','대구 ↔ 공주시 거리·경로 (Rome2Rio)','자차 약 169.9km / 약 2시간 18분','https://www.rome2rio.com/ko/s/%EB%8C%80%EA%B5%AC/%EA%B3%B5%EC%A3%BC%EC%8B%9C','2차 공주 카풀 참고'],
+    ['교통(검증)','익산역 → 공주역 열차 시간표','약 18~20분 (약 7,500원)','https://train.asamaru.net/%EC%8B%9C%EA%B0%84%ED%91%9C/%EC%9D%B5%EC%82%B0%EC%97%AD-%ED%98%B8%EB%82%A8%EC%84%A0-%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84/%EC%B6%9C%EB%B0%9C/%EA%B3%B5%EC%A3%BC%EC%97%AD-%ED%98%B8%EB%82%A8%EC%84%A0/%EB%8F%84%EC%B0%A9/','정류소 택시 연계'],
+    ['교통(초안)','당진 → 대전 고속버스 시간표','하루 16회, 약 1시간 30분','https://transportation.asamaru.net/%EA%B3%A0%EC%86%8D%EB%B2%84%EC%8A%A4/%EC%8B%9C%EA%B0%84%ED%91%9C/%EB%8B%B9%EC%A7%84%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90/%EC%B6%9C%EB%B0%9C/%EB%8C%80%EC%A0%84%EB%B3%B5%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90/%EB%8F%84%EC%B0%A9/','초안 참고용'],
+    ['참고(숙소)','공주한옥마을 공식 안내','개별동·단체동 분리, 초과 1인 1만 원','https://www.gongju.go.kr/hanok/sub02_02_01_01.do','한옥형 초안'],
+    ['참고(행사)','2026 공주 국가유산 야행 공식','매년 9월 초 개최 패턴 참고','https://gongju-culturenight.com/','2차 9월 첫째주 시너지'],
+    ['참고(기록)','스냅스 여행 사진 정리·포토북 가이드','30~50장 선별 및 시리즈 포토북 제작법','https://www.snaps.com/blog/summer-family-trip-photo-album-guide-2026/','연간 앨범 제작']
+  ];
+  const lRows = linkData.map(x => [x[0], x[1], x[2], '=HYPERLINK("' + x[3] + '","열기 ↗")', x[4]]);
+  links.getRange(2, 1, lRows.length, 5).setValues(lRows);
+
+  // 예산 시뮬레이션 요약표 (하단)
+  const br = linkData.length + 4;
+  links.getRange(br, 1, 1, 4).setValues([['예산 항목 (단위: 만 원)', '천안 (10명 기준)', '공주 (11명 기준)', '산출 근거']])
+    .setFontWeight('bold').setBackground('#e6efef');
+  const bud = [
+    ['독채 숙박비(추가인원 포함)', 52, 45, '천안 토10명 52 / 공주 38~48 중간값'],
+    ['장보기(바비큐·회·주류·해장, 1인 6.5만)', 65, 71.5, '인원 비례 변동 추정'],
+    ['숯·장작·일회용품·음료', 9, 9, '약 8~10만 원 중간값'],
+    ['추억 이벤트·필름카메라·포토북', 11, 15, '연간 통합 포토북 포함'],
+    ['예비비(카풀 유류비·추가 주류)', 7, 7, '약 5~10만 원 중간값'],
+    ['합계 (150만 원 이내)', '=SUM(B' + (br+1) + ':B' + (br+5) + ')', '=SUM(C' + (br+1) + ':C' + (br+5) + ')', '예약 시점별 변동 가능'],
+    ['1인당 예상 부담액 (만 원)', '=B' + (br+6) + '/10', '=C' + (br+6) + '/11', '8~9명 참석 시 총액 감소']
+  ];
+  links.getRange(br + 1, 1, bud.length, 4).setValues(bud);
+  links.getRange(br + 6, 1, 2, 4).setFontWeight('bold').setBackground('#fbeee7');
+  links.getRange(br + 1, 2, 7, 2).setNumberFormat('0.0');
+  [120, 220, 310, 110, 210].forEach((w, i) => links.setColumnWidth(i + 1, w));
+}
+
+function readRows_(sh) {
+  const data = sh.getDataRange().getValues();
+  if (data.length <= 1) return [];
+  const rows = [];
+  for (let i = 1; i < data.length; i++) {
+    const r = data[i];
+    if (!r[1]) continue;
+    rows.push({
+      timestamp: r[0] ? String(r[0]) : '',
+      name: String(r[1] || ''),
+      gender: String(r[2] || ''),
+      origin: String(r[3] || ''),
+      attendance: String(r[4] || ''),
+      dates: r[5] ? String(r[5]).split(',').map(s => s.trim()).filter(Boolean) : [],
+      region: String(r[6] || ''),
+      etcRegion: String(r[7] || ''),
+      transport: String(r[8] || ''),
+      seats: Number(r[9] || 0),
+      events: r[10] ? String(r[10]).split(',').map(s => s.trim()).filter(Boolean) : [],
+      memo: String(r[11] || '')
+    });
+  }
+  return rows;
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  try {
+    const sh = getRespSheet_(getSS_());
+    return jsonOut_({ status: 'ok', rows: readRows_(sh) });
+  } catch (err) {
+    return jsonOut_({ status: 'error', message: String(err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const body = JSON.parse((e.postData && e.postData.contents) || '{}');
+    const sh = getRespSheet_(getSS_());
+    const action = body.action || 'submit';
+
+    if (action === 'delete' && body.name) {
+      const target = String(body.name).trim();
+      const vals = sh.getDataRange().getValues();
+      for (let i = vals.length - 1; i >= 1; i--) {
+        if (String(vals[i][1]).trim() === target) sh.deleteRow(i + 1);
+      }
+      return jsonOut_({ status: 'ok', rows: readRows_(sh) });
+    }
+
+    const row = [
+      body.timestamp || Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'),
+      String(body.name || '').trim(),
+      String(body.gender || ''),
+      String(body.origin || ''),
+      String(body.attendance || ''),
+      Array.isArray(body.dates) ? body.dates.join(', ') : String(body.dates || ''),
+      String(body.region || ''),
+      String(body.etcRegion || ''),
+      String(body.transport || ''),
+      Number(body.seats || 0),
+      Array.isArray(body.events) ? body.events.join(', ') : String(body.events || ''),
+      String(body.memo || '')
+    ];
+
+    if (!row[1]) return jsonOut_({ status: 'error', message: '이름이 비어 있습니다.' });
+
+    const vals = sh.getDataRange().getValues();
+    let foundIdx = -1;
+    for (let i = 1; i < vals.length; i++) {
+      if (String(vals[i][1]).trim() === row[1]) { foundIdx = i + 1; break; }
+    }
+    if (foundIdx > 0) sh.getRange(foundIdx, 1, 1, HEADERS.length).setValues([row]);
+    else sh.appendRow(row);
+    return jsonOut_({ status: 'ok', updated: foundIdx > 0, rows: readRows_(sh) });
+  } catch (err) {
+    return jsonOut_({ status: 'error', message: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+    // State
+    let responses = [];
+    let includeMaybe = true;
+    let lastVoteText = "";
+    let apiUrl = "";
+
+    const $ = id => document.getElementById(id);
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function showToast(msg) {
+      const el = $("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function nowKST() {
+      const d = new Date(), p = n => String(n).padStart(2,"0");
+      return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+    async function copyText(text, okMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
+          const ta = document.createElement("textarea"); ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+        }
+        showToast(okMsg || "복사 완료!");
+      } catch (e) { showToast("복사 실패 — 길게 눌러 직접 복사해 주세요."); }
+    }
+
+    function resolveApiUrl() {
+      const qApi = new URLSearchParams(window.location.search).get("api");
+      if (qApi && /^https:\/\/script\.google\.com\//.test(qApi)) {
+        localStorage.setItem(API_STORAGE_KEY, qApi); return qApi;
+      }
+      return localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_URL.trim();
+    }
+    function setSyncStatus(mode, text) {
+      $("syncDot").className = "sync-dot" + (mode === "online" ? " online" : (mode === "error" ? " error" : ""));
+      $("syncText").textContent = text;
+    }
+    function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(responses)); } catch (e) {} }
+    function loadLocal() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); responses = raw ? JSON.parse(raw) : []; if (!Array.isArray(responses)) responses = []; }
+      catch (e) { responses = []; }
+    }
+    function upsertLocal(rec) {
+      const idx = responses.findIndex(r => String(r.name).trim() === String(rec.name).trim());
+      if (idx >= 0) { responses[idx] = rec; saveLocal(); return true; }
+      responses.push(rec); saveLocal(); return false;
+    }
+
+    async function fetchRemote(silent) {
+      if (!apiUrl) {
+        setSyncStatus("local", "구글 시트 URL 미연결 ([시트 연동] 탭에서 설정)");
+        renderDashboard(); return;
+      }
+      try {
+        if (!silent) setSyncStatus("local", "구글 시트 불러오는 중...");
+        const res = await fetch(apiUrl + (apiUrl.includes("?") ? "&" : "?") + "_t=" + Date.now(), { method: "GET", redirect: "follow" });
+        const data = await res.json();
+        if (data && data.status === "ok" && Array.isArray(data.rows)) {
+          responses = data.rows; saveLocal();
+          setSyncStatus("online", `구글 시트 실시간 연동 · ${responses.length}/11명`);
+          $("lastUpdatedLabel").textContent = nowKST().slice(11) + " 갱신";
+          renderDashboard();
+          if (!silent) showToast("최신 투표 현황을 불러왔습니다.");
+        } else throw new Error((data && data.message) || "응답 형식 오류");
+      } catch (err) {
+        setSyncStatus("error", "시트 연결 지연 — 로컬 데이터 표시 중");
+        renderDashboard();
+        if (!silent) showToast("시트 불러오기 실패: " + err.message);
+      }
+    }
+    async function postRemote(payload) {
+      const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", body: JSON.stringify(payload) });
+      return await res.json();
+    }
+
+    // Build 11-member quick chips + datalist
+    function buildMemberChips() {
+      $("memberDatalist").innerHTML = MEMBERS.map(m => `<option value="${esc(m.name)}">`).join("");
+      $("memberChips").innerHTML = MEMBERS.map(m =>
+        `<button type="button" class="member-chip ${m.gender === "여" ? "fem" : ""}" data-member="${esc(m.name)}">${esc(m.name)}</button>`
+      ).join("");
+
+      const applyMember = name => {
+        const found = MEMBERS.find(m => m.name === name);
+        document.querySelectorAll(".member-chip").forEach(c => c.classList.toggle("active", c.dataset.member === name));
+        if (!found) return;
+        $("inputName").value = found.name;
+        const gInp = document.querySelector(`input[name="gender"][value="${found.gender}"]`);
+        if (gInp) {
+          gInp.checked = true;
+          document.querySelectorAll('.choice-card input[name="gender"]').forEach(el => el.closest(".choice-card").classList.toggle("selected", el.checked));
+        }
+        if (found.origin) $("inputOrigin").value = found.origin;
+      };
+
+      document.querySelectorAll(".member-chip").forEach(btn => btn.addEventListener("click", () => applyMember(btn.dataset.member)));
+      $("inputName").addEventListener("change", () => applyMember($("inputName").value.trim()));
+    }
+
+    function buildWeekends() {
+      const wrap = $("weekendContainer");
+      wrap.innerHTML = WEEKENDS.map((w, wi) => `
+        <div class="weekend-row" data-week="${wi}">
+          <div class="weekend-head">
+            <div><strong style="color:var(--ink);">2월 ${w.week}</strong> <span class="weekend-tag ${w.tagClass}">${w.tag}</span></div>
+            <button type="button" class="pair-btn" data-pair="${wi}">토→일 세트</button>
+          </div>
+          <div class="day-toggle-grid">
+            ${w.dates.map(d => `
+              <label class="day-chip" data-date="${d.key}">
+                <input type="checkbox" name="dates" value="${d.key}" />
+                <span class="d-left">${d.day} <span class="d-dow ${d.cls}">${d.dow}</span></span>
+                <span class="d-check">✓</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll(".day-chip input").forEach(inp => inp.addEventListener("change", () => {
+        inp.closest(".day-chip").classList.toggle("selected", inp.checked); syncPairButtons();
+      }));
+      wrap.querySelectorAll(".pair-btn").forEach(btn => btn.addEventListener("click", () => {
+        const row = wrap.querySelector(`.weekend-row[data-week="${btn.dataset.pair}"]`);
+        const inputs = [...row.querySelectorAll("input[name='dates']")];
+        const allOn = inputs.every(i => i.checked);
+        inputs.forEach(i => { i.checked = !allOn; i.closest(".day-chip").classList.toggle("selected", !allOn); });
+        syncPairButtons();
+      }));
+    }
+    function syncPairButtons() {
+      document.querySelectorAll(".weekend-row").forEach(row => {
+        const inputs = [...row.querySelectorAll("input[name='dates']")];
+        row.querySelector(".pair-btn").classList.toggle("active", inputs.every(i => i.checked));
+      });
+    }
+
+    function buildAllLinksTab() {
+      const groups = [];
+      ALL_RESEARCH_LINKS.forEach(item => {
+        let g = groups.find(x => x.name === item.group);
+        if (!g) { g = { name: item.group, items: [] }; groups.push(g); }
+        g.items.push(item);
+      });
+      $("allLinksContainer").innerHTML = groups.map(g => `
+        <div class="link-group-title">${esc(g.name)}</div>
+        ${g.items.map(it => `
+          <a class="link-card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="lc-body">
+              <div class="lc-title"><span class="lc-tag ${it.tagCls}">${esc(it.tag)}</span>${esc(it.title)}</div>
+              <div class="lc-desc">${esc(it.desc)}</div>
+            </div>
+            <span class="lc-go">열기 ↗</span>
+          </a>
+        `).join("")}
+      `).join("");
+    }
+
+    function renderRegionDetail(region) {
+      const box = $("regionDetail"), etcWrap = $("etcRegionWrap");
+      if (!region) { box.className = "region-detail"; box.innerHTML = ""; etcWrap.style.display = "none"; return; }
+      if (region === "기타") {
+        etcWrap.style.display = "block";
+        box.className = "region-detail etc show";
+        box.innerHTML = `<div class="rd-header"><h3>기타 지역 제안 기준</h3><span>공통 가이드</span></div><div class="rd-body"><p style="margin:0;font-size:12.6px;color:var(--ink-sub);line-height:1.55;">• <b>예산:</b> 회당 150만 원 이내 (숙박+식사·주류+이벤트)<br/>• <b>숙소:</b> 남(8)·여(3) 분리 필수, 다실 독채 + 밤샘 자유<br/>• <b>이동:</b> 김포·용인·서울·당진·천안·익산·전주·대구 1박 2일 부담 최소화<br/>• <b>참고:</b> 영남 비중 높으면 <a class="link-btn-inline" href="https://www.yeogi.com/domestic-accommodations/91373" target="_blank" rel="noopener noreferrer">영동 스테이월류 ↗</a>도 대안입니다.</p></div>`;
+        return;
+      }
+      etcWrap.style.display = "none";
+      const d = REGION_DATA[region];
+      if (!d) return;
+
+      box.className = `region-detail ${d.themeClass} show`;
+      box.innerHTML = `
+        <div class="rd-header"><h3>${esc(d.title)}</h3><span>${esc(d.subtitle)}</span></div>
+        <div class="rd-body">
+          <div class="rd-section-title">1. 추천 독채 숙소 (클릭 시 예약/상세 링크)</div>
+          ${d.stays.map(s => `
+            <div class="stay-box ${s.primary ? "primary" : ""}">
+              <div class="stay-head"><span class="stay-name">${esc(s.name)}</span><span class="stay-badge ${s.badgeCls}">${esc(s.badge)}</span></div>
+              <p class="stay-desc">${esc(s.desc)}</p>
+              ${s.links.map(l => `<a class="link-btn-inline" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}
+            </div>
+          `).join("")}
+
+          <div class="rd-section-title">2. 예상 예산 일괄 요약 (150만 원 이내)</div>
+          <table class="mini-table">
+            <thead><tr><th>항목</th><th class="num">금액(추정)</th><th>비고</th></tr></thead>
+            <tbody>
+              ${d.budgetRows.map(r => `<tr><td>${esc(r.item)}</td><td class="num">${esc(r.amount)}</td><td style="color:var(--ink-muted);font-size:11.4px;">${esc(r.note)}</td></tr>`).join("")}
+              <tr class="total-row"><td>합계 (10~11명 기준)</td><td class="num">${esc(d.budgetTotal)}</td><td style="font-size:11.2px;font-weight:600;">예산 내 조정</td></tr>
+            </tbody>
+          </table>
+          <div class="sim-box">
+            <div class="sim-controls"><b>참석 인원:</b><input type="range" id="headcountRange" min="7" max="11" value="10" /><span id="headcountVal" style="font-weight:800;">10명</span></div>
+            <div class="sim-result" id="perPersonVal"></div>
+          </div>
+
+          <div class="rd-section-title">3. 교통편 · 시간표 검증 링크</div>
+          <div class="route-grid">
+            ${d.routes.map(rt => `<div class="route-item"><b>${esc(rt.place)}</b><span>${esc(rt.time)}</span><a href="${esc(rt.url)}" target="_blank" rel="noopener noreferrer">${esc(rt.label)}</a></div>`).join("")}
+          </div>
+
+          <div class="rd-section-title">4. ‘과거→현재’ 추억 이벤트 일괄 계획</div>
+          <ul class="event-list">${d.events.map((ev, i) => `<li data-num="${i + 1}.">${esc(ev)}</li>`).join("")}</ul>
+          <div class="mt-8">${d.extraLinks.map(l => `<a class="link-btn-inline" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</div>
+
+          <button type="button" class="compare-toggle" id="btnCompareToggle">천안 vs 공주 한눈에 비교 열기 ▼</button>
+          <div class="compare-wrap" id="compareWrap">
+            <table class="mini-table" style="min-width:440px;">
+              <thead><tr><th>비교 항목</th><th>천안 (병천·예산 대안)</th><th>공주 (정안면 IC축)</th></tr></thead>
+              <tbody>
+                <tr><td><b>대표 숙소</b></td><td>스테이118-1(방2/최대10) · 가야산관광펜션(방4)</td><td>소랭이시냇가(방3/최대12) · 솔몰아(방3)</td></tr>
+                <tr><td><b>숙박비(추정)</b></td><td>토 10명 약 52만 원</td><td>11명 약 36~48만 원대</td></tr>
+                <tr><td><b>핵심 강점</b></td><td>방음 노래방 · 수도권/KTX 접근 최단</td><td>다실 분리 여유 · 시골 마당·개울가</td></tr>
+                <tr><td><b>총 예산(추정)</b></td><td>약 140~150만 원</td><td>약 131~150만 원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const range = $("headcountRange");
+      const updateSim = () => {
+        const n = Number(range.value);
+        $("headcountVal").textContent = `${n}명`;
+        const lodging = region === "천안" ? 520000 : 450000;
+        const fixed = region === "천안" ? 240000 : 290000;
+        const rawTotal = lodging + fixed + n * 65000;
+        const per = rawTotal / n;
+        $("perPersonVal").textContent = `1인 약 ${Math.round(per / 1000).toLocaleString()}천 원 (총 ~${Math.round(rawTotal / 10000)}만 원${rawTotal > 1500000 ? " · 조정 필요" : ""})`;
+      };
+      range.addEventListener("input", updateSim); updateSim();
+
+      $("btnCompareToggle").addEventListener("click", () => {
+        const cw = $("compareWrap"); cw.classList.toggle("show");
+        $("btnCompareToggle").textContent = cw.classList.contains("show") ? "천안 vs 공주 비교 닫기 ▲" : "천안 vs 공주 한눈에 비교 열기 ▼";
+      });
+    }
+
+    function buildVoteText(rec) {
+      const datesStr = rec.dates.length ? rec.dates.join(",") : "미선택";
+      const regStr = rec.region === "기타" && rec.etcRegion ? `기타(${rec.etcRegion})` : rec.region;
+      const transStr = rec.seats > 0 ? `${rec.transport}(${rec.seats}석)` : rec.transport;
+      return `[87투표] 이름:${rec.name} | 성별:${rec.gender} | 출발:${rec.origin || "-"} | 참석:${rec.attendance} | 날짜:${datesStr} | 지역:${regStr} | 이동:${transStr} | 이벤트:${rec.events.join(",") || "-"} | 메모:${rec.memo ? rec.memo.replace(/[\r\n|]+/g," ").trim() : "-"}`;
+    }
+
+    function parseKakaoLines(rawText) {
+      const parsed = [];
+      for (const line of rawText.split(/\r?\n/)) {
+        const idx = line.indexOf("[87투표]");
+        if (idx === -1) continue;
+        const map = {};
+        line.slice(idx + "[87투표]".length).trim().split("|").forEach(p => {
+          const ci = p.indexOf(":"); if (ci === -1) return;
+          map[p.slice(0, ci).trim()] = p.slice(ci + 1).trim();
+        });
+        if (!map["이름"]) continue;
+        let region = map["지역"] || "기타", etcRegion = "";
+        if (region.startsWith("기타(") && region.endsWith(")")) { etcRegion = region.slice(3,-1).trim(); region = "기타"; }
+        let transport = map["이동"] || "", seats = 0;
+        const sm = transport.match(/\((\d+)석\)$/);
+        if (sm) { seats = Number(sm[1]); transport = transport.slice(0, sm.index).trim(); }
+        parsed.push({
+          timestamp: nowKST(), name: map["이름"], gender: map["성별"] || "",
+          origin: map["출발"] === "-" ? "" : (map["출발"] || ""),
+          attendance: map["참석"] || "미정",
+          dates: (map["날짜"] && map["날짜"] !== "미선택") ? map["날짜"].split(",").map(s=>s.trim()).filter(Boolean) : [],
+          region, etcRegion, transport, seats,
+          events: (map["이벤트"] && map["이벤트"] !== "-") ? map["이벤트"].split(",").map(s=>s.trim()).filter(Boolean) : [],
+          memo: map["메모"] === "-" ? "" : (map["메모"] || "")
+        });
+      }
+      return parsed;
+    }
+
+    function renderDashboard() {
+      $("respBadge").textContent = responses.length;
+      $("tableCount").textContent = `${responses.length}건`;
+
+      const yesList = responses.filter(r => r.attendance === "참석");
+      const maybeList = responses.filter(r => r.attendance === "미정");
+      const noList = responses.filter(r => r.attendance === "불참");
+      const activeList = responses.filter(r => r.attendance !== "불참");
+      const poolSeats = activeList.reduce((a, r) => a + (Number(r.seats) || 0), 0);
+
+      $("kpiTotal").textContent = responses.length;
+      $("kpiYes").textContent = yesList.length;
+      $("kpiYesGender").textContent = `남 ${yesList.filter(r=>r.gender==="남").length} · 여 ${yesList.filter(r=>r.gender==="여").length}`;
+      $("kpiMaybe").textContent = maybeList.length;
+      $("kpiMaxAttend").textContent = `최대 ${activeList.length}명`;
+      $("kpiNo").textContent = noList.length;
+      $("kpiCarpool").textContent = `카풀 ${poolSeats}석`;
+
+      // 11-slot Anonymous Checkboard (matches 남1~남8/여1~여3 or shows custom nicknames)
+      let doneCnt = 0;
+      const usedNames = new Set();
+      const slotHtml = MEMBERS.map(m => {
+        const hit = responses.find(r => String(r.name).trim() === m.name);
+        if (hit) { doneCnt++; usedNames.add(hit.name); }
+        return `
+          <div class="roster-item ${hit ? "done" : ""}">
+            <div class="r-top"><span>${esc(m.name)} (${m.gender})</span><span class="r-badge">${hit ? esc(hit.attendance) : "미응답"}</span></div>
+            <div class="r-sub">${hit ? `${esc(hit.origin || "-")} · ${esc(hit.region)}` : "대기 중"}</div>
+          </div>`;
+      }).join("");
+      const customResp = responses.filter(r => !usedNames.has(r.name));
+      const customHtml = customResp.map(r => {
+        doneCnt++;
+        return `
+          <div class="roster-item done">
+            <div class="r-top"><span>${esc(r.name)} (${esc(r.gender || "-")})</span><span class="r-badge">${esc(r.attendance)}</span></div>
+            <div class="r-sub">${esc(r.origin || "-")} · ${esc(r.region)}</div>
+          </div>`;
+      }).join("");
+      $("rosterGrid").innerHTML = slotHtml + customHtml;
+      $("rosterRatio").textContent = `${responses.length} / 11명 응답`;
+
+      // Date Chart
+      const maxBar = Math.max(1, yesList.length + (includeMaybe ? maybeList.length : 0));
+      const dateStats = ALL_DATES.map(d => {
+        const y = yesList.filter(r => (r.dates || []).includes(d)).length;
+        const m = maybeList.filter(r => (r.dates || []).includes(d)).length;
+        return { date: d, y, m, score: includeMaybe ? y + m : y };
+      });
+      const topScore = Math.max(0, ...dateStats.map(s => s.score));
+      $("dateChart").innerHTML = dateStats.map(s => `
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>${esc(s.date)}${topScore > 0 && s.score === topScore ? '<span class="win">1위</span>' : ''}</span>
+            <span style="color:var(--ink-sub);font-variant-numeric:tabular-nums;">${includeMaybe ? `${s.score}명 (참석 ${s.y}/미정 ${s.m})` : `${s.y}명`}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${(s.y / maxBar) * 100}%;"></div>
+            ${includeMaybe ? `<div class="bar-fill maybe" style="width:${(s.m / maxBar) * 100}%;"></div>` : ""}
+          </div>
+        </div>`).join("");
+
+      const dateIns = $("dateInsight");
+      if (topScore > 0) {
+        const pairs = WEEKENDS.map(w => {
+          const sat = w.dates[0].key, sun = w.dates[1].key;
+          const cnt = responses.filter(r => (r.attendance === "참석" || (includeMaybe && r.attendance === "미정")) && (r.dates || []).includes(sat) && (r.dates || []).includes(sun)).length;
+          return { label: `${sat}→${sun}`, cnt };
+        }).sort((a,b) => b.cnt - a.cnt);
+        dateIns.style.display = "block";
+        dateIns.innerHTML = `<b>최다 선택 날짜:</b> ${esc(dateStats.filter(s=>s.score===topScore).map(s=>s.date).join(", "))} (${topScore}명)` + (pairs[0].cnt > 0 ? `<br/><b>1박 2일(토→일 연속) 1위:</b> ${esc(pairs[0].label)} (${pairs[0].cnt}명)` : "");
+      } else dateIns.style.display = "none";
+
+      // Region Chart
+      const rDen = Math.max(1, activeList.length);
+      const regions = ["천안","공주","기타"].map(rg => ({
+        name: rg, cnt: activeList.filter(r => r.region === rg).length,
+        etcNotes: activeList.filter(r => r.region === "기타" && r.etcRegion).map(r => `${r.name}:${r.etcRegion}`)
+      }));
+      const topR = Math.max(0, ...regions.map(r => r.cnt));
+      $("regionChart").innerHTML = regions.map(rg => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${esc(rg.name)}${topR > 0 && rg.cnt === topR ? '<span class="win">우세</span>' : ''}</span><span style="color:var(--ink-sub);">${rg.cnt}명 (${activeList.length ? Math.round(rg.cnt/activeList.length*100) : 0}%)</span></div>
+          <div class="bar-track"><div class="bar-fill ${rg.name==='공주'?'accent':(rg.name==='기타'?'muted':'')}" style="width:${rg.cnt/rDen*100}%;"></div></div>
+          ${rg.etcNotes.length ? `<div style="font-size:11.3px;color:var(--ink-muted);margin-top:3px;">제안: ${esc(rg.etcNotes.join(" / "))}</div>` : ""}
+        </div>`).join("");
+
+      const roomIns = $("roomInsight");
+      if (activeList.length > 0) {
+        const am = activeList.filter(r=>r.gender==="남").length, af = activeList.filter(r=>r.gender==="여").length;
+        roomIns.style.display = "block";
+        roomIns.innerHTML = activeList.length >= 11
+          ? `최대 <b>${activeList.length}명(남 ${am}·여 ${af})</b> 예상 → 천안 스테이118-1(최대 10인)은 전화 문의 필수! 방 여유가 있는 <b>공주 소랭이시냇가(최대 12인)</b> 또는 <b>예산 가야산관광펜션(방 4개)</b>을 우선 검토하세요.`
+          : `참석+미정 <b>${activeList.length}명(남 ${am}·여 ${af})</b> → 여성 방 1개 + 남성 방 ${am >= 5 ? "2개 이상 분산" : "1~2개"} 독채 구조 적합.`;
+      } else roomIns.style.display = "none";
+
+      // Origin & Events
+      const om = {};
+      activeList.forEach(r => { const k = r.origin || "미입력"; om[k] = (om[k] || 0) + 1; });
+      const oe = Object.entries(om).sort((a,b) => b[1] - a[1]);
+      $("originSummary").innerHTML = oe.length ? "<b>출발지:</b> " + oe.map(([k,v]) => `${esc(k)} ${v}명`).join(" · ") : "집계된 출발지 정보가 없습니다.";
+      const evMap = [["과거사진제출","과거 사진 1장 제출"],["노래방배틀","2000s 노래방 배틀"],["타임캡슐","타임캡슐 편지 봉인"],["필름카메라","일회용 필름카메라"],["드레스코드","드레스코드 OK"]];
+      $("eventChart").innerHTML = evMap.map(([k,lb]) => {
+        const cnt = activeList.filter(r => (r.events || []).includes(k)).length;
+        return `<div class="bar-row"><div class="bar-label"><span>${esc(lb)}</span><span style="color:var(--ink-sub);">${cnt}명</span></div><div class="bar-track"><div class="bar-fill sage" style="width:${cnt/rDen*100}%;"></div></div></div>`;
+      }).join("");
+
+      // Table
+      const wrap = $("tableWrap");
+      if (!responses.length) {
+        wrap.innerHTML = `<div class="empty-state">등록된 응답이 없습니다. <b>[시트 연동]</b> 탭에서 Google 시트 URL을 연결하거나 예시 데이터를 넣어 테스트하세요.</div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="table-scroll"><table class="resp-table"><thead><tr><th>닉네임/코드</th><th>성별</th><th>출발</th><th>참석</th><th>희망 날짜</th><th>지역</th><th>이동/카풀</th><th>이벤트</th><th>메모</th><th class="no-print">관리</th></tr></thead><tbody>${
+        responses.map((r, i) => `<tr>
+          <td><b>${esc(r.name)}</b></td><td>${esc(r.gender)}</td><td>${esc(r.origin || "-")}</td>
+          <td><span class="status-pill ${r.attendance==='참석'?'yes':(r.attendance==='불참'?'no':'maybe')}">${esc(r.attendance)}</span></td>
+          <td>${esc((r.dates||[]).join(", ") || "-")}</td>
+          <td>${esc(r.region==="기타"&&r.etcRegion?`기타(${r.etcRegion})`:r.region)}</td>
+          <td>${esc(r.seats>0?`${r.transport}(${r.seats}석)`:r.transport)}</td>
+          <td>${esc((r.events||[]).join(", ") || "-")}</td><td>${esc(r.memo || "-")}</td>
+          <td class="no-print"><button type="button" class="del-btn" data-del="${i}">삭제</button></td>
+        </tr>`).join("")
+      }</tbody></table></div>`;
+      wrap.querySelectorAll(".del-btn").forEach(btn => btn.addEventListener("click", async () => {
+        const idx = Number(btn.dataset.del), t = responses[idx];
+        if (!t || !confirm(`'${t.name}' 응답을 삭제할까요?`)) return;
+        responses.splice(idx, 1); saveLocal(); renderDashboard();
+        if (apiUrl) {
+          try {
+            const out = await postRemote({ action: "delete", name: t.name });
+            if (out && out.status === "ok" && Array.isArray(out.rows)) { responses = out.rows; saveLocal(); renderDashboard(); }
+            showToast(`'${t.name}' 시트 삭제 완료`);
+          } catch (e) { showToast("로컬 삭제 완료 (시트 삭제 실패)"); }
+        }
+      }));
+    }
+
+    function csvCell(v) { let s = String(v ?? ""); if (/^[=+@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g,'""')}"`; }
+    function buildCsvString() {
+      const h = ["제출시각","닉네임/코드","성별","출발지역","참석여부","희망날짜","희망지역","기타지역제안","이동수단","카풀가능좌석","추억이벤트","메모"];
+      const rows = responses.map(r => [r.timestamp||"",r.name||"",r.gender||"",r.origin||"",r.attendance||"",(r.dates||[]).join(" / "),r.region||"",r.etcRegion||"",r.transport||"",r.seats||0,(r.events||[]).join(" / "),r.memo||""]);
+      return "\uFEFF" + [h, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+    }
+    function downloadFile(content, name, mime) {
+      const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+    }
+    function buildKakaoSummary() {
+      const yes = responses.filter(r => r.attendance === "참석"), maybe = responses.filter(r => r.attendance === "미정"), no = responses.filter(r => r.attendance === "불참");
+      const active = [...yes, ...maybe];
+      const topD = ALL_DATES.map(d => ({ d, c: active.filter(r => (r.dates||[]).includes(d)).length })).sort((a,b) => b.c - a.c).slice(0,2).filter(x=>x.c>0);
+      const remain = Math.max(0, 11 - responses.length);
+      return [
+        `[27기(87년생) 1차(2월) 수요조사 중간 집계]`,
+        `• 응답: ${responses.length}/11명 (참석 ${yes.length} [남${yes.filter(r=>r.gender==="남").length}·여${yes.filter(r=>r.gender==="여").length}] / 미정 ${maybe.length} / 불참 ${no.length})`,
+        `• 최다 날짜: ${topD.map(x=>`${x.d}(${x.c}명)`).join(", ") || "집계 전"}`,
+        `• 희망 지역: 천안 ${active.filter(r=>r.region==="천안").length} / 공주 ${active.filter(r=>r.region==="공주").length} / 기타 ${active.filter(r=>r.region==="기타").length}`,
+        `• 카풀 좌석: 총 ${active.reduce((s,r)=>s+(Number(r.seats)||0),0)}석`,
+        remain > 0 ? `• 미응답 잔여: ${remain}명` : `• 전원 응답 완료!`
+      ].join("\n");
+    }
+
+    function updateShareLinkUI() {
+      const wrap = $("shareLinkWrap");
+      const isHttp = /^https?:\/\//.test(window.location.href);
+      const base = window.location.href.split("?")[0].split("#")[0];
+      if (!apiUrl) {
+        wrap.style.display = "none";
+        updateNoticeText(isHttp ? base : "[GitHub Pages 업로드 주소 붙여넣기]");
+        return;
+      }
+      const link = isHttp ? `${base}?api=${encodeURIComponent(apiUrl)}` : `[업로드 주소]?api=${encodeURIComponent(apiUrl)}`;
+      $("shareLinkText").textContent = link;
+      wrap.style.display = "block";
+      updateNoticeText(link);
+    }
+    function updateNoticeText(linkText) {
+      $("noticePreview").textContent =
+`[공지] 27기(87년생) 2027년 1차(2월) 모임 수요 조사 오픈!
+총원 11명(남8·여3) · 1박 2일 독채 펜션 · 회당 150만 원 이내
+
+▶ 아래 링크에서 닉네임(또는 익명 코드 남1~남8·여1~여3)으로 30초만 체크해 주세요!
+${linkText}
+
+✓ 항목: 2월 토·일 일정 / 참석 여부 / 천안·공주·기타
+✓ 천안·공주 선택 시 숙소·교통 링크·예산·추억 이벤트가 한눈에 열립니다.
+✓ 제출하면 구글 시트에 실시간 자동 집계됩니다!`;
+    }
+
+    function init() {
+      if (/KAKAOTALK/i.test(navigator.userAgent)) $("kakaoBanner").classList.add("show");
+      $("gasCode").textContent = GAS_CODE_TEMPLATE;
+      $("defLineHint").textContent = "877번째 줄";
+
+      buildMemberChips();
+      buildWeekends();
+      buildAllLinksTab();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active"); $("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "results") renderDashboard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+
+      document.querySelectorAll(".choice-card input[type='radio']").forEach(inp => inp.addEventListener("change", () => {
+        document.querySelectorAll(`.choice-card input[name="${inp.name}"]`).forEach(el => el.closest(".choice-card").classList.toggle("selected", el.checked));
+        if (inp.name === "region") renderRegionDetail(inp.value);
+        if (inp.name === "attendance") $("dateCard").style.opacity = inp.value === "불참" ? "0.55" : "1";
+      }));
+      document.querySelectorAll("#eventPills input[type='checkbox']").forEach(inp => inp.addEventListener("change", () => inp.closest(".pill-chip").classList.toggle("selected", inp.checked)));
+
+      $("btnSelectAllDates").addEventListener("click", () => { document.querySelectorAll("input[name='dates']").forEach(i => { i.checked = true; i.closest(".day-chip").classList.add("selected"); }); syncPairButtons(); });
+      $("btnClearDates").addEventListener("click", () => { document.querySelectorAll("input[name='dates']").forEach(i => { i.checked = false; i.closest(".day-chip").classList.remove("selected"); }); syncPairButtons(); });
+
+      $("voteForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = $("inputName").value.trim();
+        const genderEl = document.querySelector("input[name='gender']:checked");
+        const attEl = document.querySelector("input[name='attendance']:checked");
+        const regEl = document.querySelector("input[name='region']:checked");
+        const dates = [...document.querySelectorAll("input[name='dates']:checked")].map(i => i.value);
+        const events = [...document.querySelectorAll("input[name='events']:checked")].map(i => i.value);
+
+        if (!name) { showToast("이름을 선택하거나 입력해 주세요."); $("inputName").focus(); return; }
+        if (!genderEl) { showToast("성별(남/여)을 선택해 주세요."); return; }
+        if (!attEl) { showToast("참석 여부를 선택해 주세요."); return; }
+        if (attEl.value !== "불참" && !dates.length) { showToast("가능한 2월 토·일 날짜를 최소 1개 이상 체크해 주세요."); $("dateCard").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        if (!regEl) { showToast("희망 지역(천안/공주/기타)을 선택해 주세요."); $("regionCard").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+        const rec = {
+          timestamp: nowKST(), name, gender: genderEl.value, origin: $("inputOrigin").value,
+          attendance: attEl.value, dates, region: regEl.value,
+          etcRegion: regEl.value === "기타" ? $("inputEtcRegion").value.trim() : "",
+          transport: $("inputTransport").value, seats: Number($("inputSeats").value || 0),
+          events, memo: $("inputMemo").value.trim()
+        };
+
+        const btn = $("btnSubmit"); btn.disabled = true; btn.textContent = "구글 시트 전송 중...";
+        const isUpd = upsertLocal(rec);
+        lastVoteText = buildVoteText(rec);
+        let title = isUpd ? "투표가 최신 내용으로 수정되었습니다!" : "투표가 저장되었습니다!";
+        let sub = "현재 구글 시트 URL 미연결 상태라 이 기기에 저장되었습니다. 아래 문구를 복사해 단톡방에 붙여넣어 주세요.";
+
+        if (apiUrl) {
+          try {
+            const out = await postRemote({ action: "submit", ...rec });
+            if (out && out.status === "ok") {
+              if (Array.isArray(out.rows)) { responses = out.rows; saveLocal(); }
+              title = out.updated ? "구글 시트 응답이 수정되었습니다!" : "구글 시트에 실시간 제출 완료!";
+              sub = "지정하신 스프레드시트의 투표응답·집계대시보드·익명코드_체크 탭에 즉시 반영되었습니다.";
+              setSyncStatus("online", `구글 시트 실시간 연동 · ${responses.length}/11명`);
+            } else throw new Error((out && out.message) || "응답 오류");
+          } catch (err) {
+            sub = "시트 전송 실패로 임시 저장되었습니다. 아래 문구를 단톡방에 붙여넣어 주세요.";
+            setSyncStatus("error", "전송 오류 — 카톡 문구 제출 권장");
+          }
+        }
+        btn.disabled = false; btn.textContent = "투표 제출 및 구글 시트 저장하기";
+        $("resultHeading").textContent = title;
+        $("resultSub").textContent = sub;
+        $("kakaoCopyPreview").textContent = lastVoteText;
+        $("submitResult").classList.add("show");
+        renderDashboard();
+        $("submitResult").scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(title);
+      });
+
+      $("btnCopyVoteText").addEventListener("click", () => copyText(lastVoteText, "카톡 제출 문구 복사 완료!"));
+      $("btnGoResults").addEventListener("click", () => document.querySelector('.tab-btn[data-tab="results"]').click());
+      $("btnRefresh").addEventListener("click", () => fetchRemote(false));
+      $("btnToggleMaybe").addEventListener("click", () => {
+        includeMaybe = !includeMaybe;
+        $("btnToggleMaybe").classList.toggle("active", includeMaybe);
+        $("btnToggleMaybe").textContent = includeMaybe ? "참석+미정 보기" : "참석 확정만 보기";
+        renderDashboard();
+      });
+
+      $("btnDownloadCsv").addEventListener("click", () => {
+        if (!responses.length) { showToast("다운로드할 응답이 없습니다."); return; }
+        downloadFile(buildCsvString(), `27기모임_2027_1차투표결과_${nowKST().slice(0,10).replace(/-/g,"")}.csv`, "text/csv;charset=utf-8");
+        showToast("CSV(엑셀용) 다운로드를 시작합니다.");
+      });
+      $("btnDownloadJson").addEventListener("click", () => {
+        if (!responses.length) { showToast("백업할 응답이 없습니다."); return; }
+        downloadFile(JSON.stringify(responses, null, 2), `27기모임_2027_1차백업_${nowKST().slice(0,10).replace(/-/g,"")}.json`, "application/json;charset=utf-8");
+        showToast("JSON 백업 다운로드를 시작합니다.");
+      });
+      $("btnCopyCsvText").addEventListener("click", () => responses.length ? copyText(buildCsvString().replace(/^\uFEFF/,""), "CSV 텍스트 복사 완료!") : showToast("복사할 응답이 없습니다."));
+      $("btnCopySummary").addEventListener("click", () => responses.length ? copyText(buildKakaoSummary(), "카톡 요약 복사 완료!") : showToast("요약할 응답이 없습니다."));
+      $("btnPrint").addEventListener("click", () => window.print());
+
+      $("btnParseBulk").addEventListener("click", () => {
+        const raw = $("bulkPaste").value.trim(); if (!raw) { showToast("카톡 메시지를 붙여넣어 주세요."); return; }
+        const parsed = parseKakaoLines(raw); if (!parsed.length) { showToast("[87투표] 문구를 찾지 못했습니다."); return; }
+        let a = 0, u = 0; parsed.forEach(r => upsertLocal(r) ? u++ : a++);
+        renderDashboard(); showToast(`반영 완료! 신규 ${a}건 / 수정 ${u}건`);
+      });
+      $("btnClearBulk").addEventListener("click", () => $("bulkPaste").value = "");
+
+      apiUrl = resolveApiUrl();
+      $("apiUrlInput").value = apiUrl;
+      updateShareLinkUI();
+
+      $("btnSaveApi").addEventListener("click", async () => {
+        const val = $("apiUrlInput").value.trim();
+        if (!val || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(val)) { showToast("올바른 Apps Script 웹 앱 URL(.../exec)을 입력해 주세요."); return; }
+        apiUrl = val; localStorage.setItem(API_STORAGE_KEY, apiUrl); updateShareLinkUI(); await fetchRemote(false);
+      });
+      $("btnClearApi").addEventListener("click", () => {
+        apiUrl = ""; localStorage.removeItem(API_STORAGE_KEY); $("apiUrlInput").value = "";
+        updateShareLinkUI(); setSyncStatus("local", "연동 해제됨"); showToast("실시간 연동을 해제했습니다.");
+      });
+      $("btnCopyGas").addEventListener("click", () => copyText(GAS_CODE_TEMPLATE, "Code.gs 전체 복사 완료!"));
+      $("btnCopyShareLink").addEventListener("click", () => copyText($("shareLinkText").textContent, "연동 링크 복사 완료!"));
+      $("btnCopyNotice").addEventListener("click", () => copyText($("noticePreview").textContent, "단톡방 공지 복사 완료!"));
+
+      $("btnLoadDemo").addEventListener("click", () => {
+        [
+          { timestamp: nowKST(), name: "남1", gender: "남", origin: "천안", attendance: "참석", dates: ["2/20(토)","2/21(일)","2/27(토)","2/28(일)"], region: "천안", etcRegion: "", transport: "자차(카풀 가능)", seats: 3, events: ["과거사진제출","노래방배틀","필름카메라"], memo: "역 픽업 가능" },
+          { timestamp: nowKST(), name: "여1", gender: "여", origin: "용인", attendance: "참석", dates: ["2/20(토)","2/21(일)"], region: "공주", etcRegion: "", transport: "자차(카풀 가능)", seats: 2, events: ["과거사진제출","타임캡슐","드레스코드"], memo: "방 따뜻하게!" },
+          { timestamp: nowKST(), name: "남2", gender: "남", origin: "대구", attendance: "참석", dates: ["2/13(토)","2/14(일)","2/20(토)","2/21(일)"], region: "천안", etcRegion: "", transport: "KTX·기차", seats: 0, events: ["노래방배틀","필름카메라"], memo: "천안아산역 합류" },
+          { timestamp: nowKST(), name: "여2", gender: "여", origin: "전주", attendance: "미정", dates: ["2/27(토)","2/28(일)"], region: "공주", etcRegion: "", transport: "KTX·기차", seats: 0, events: ["타임캡슐","과거사진제출"], memo: "일정 확정 후 공유" },
+          { timestamp: nowKST(), name: "남3", gender: "남", origin: "당진", attendance: "참석", dates: ["2/20(토)","2/21(일)","2/27(토)"], region: "천안", etcRegion: "", transport: "자차(카풀 가능)", seats: 2, events: ["노래방배틀","드레스코드"], memo: "고기 담당!" },
+          { timestamp: nowKST(), name: "남4", gender: "남", origin: "서울", attendance: "불참", dates: [], region: "기타", etcRegion: "2차(8~9월) 꼭 참석", transport: "자차(단독)", seats: 0, events: [], memo: "이번엔 일정 겹침" }
+        ].forEach(d => upsertLocal(d));
+        renderDashboard();
+        document.querySelector('.tab-btn[data-tab="results"]').click();
+        showToast("예시 익명 응답 6건 반영 완료 (배포 전 초기화하세요)");
+      });
+      $("btnResetLocal").addEventListener("click", () => {
+        if (!confirm("이 기기의 로컬 투표 데이터를 모두 비울까요?")) return;
+        responses = []; saveLocal(); renderDashboard(); showToast("로컬 데이터 초기화 완료");
+      });
+
+      loadLocal(); renderDashboard();
+      if (apiUrl) fetchRemote(true);
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
